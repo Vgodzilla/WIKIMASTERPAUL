@@ -147,7 +147,7 @@ export default function App() {
     };
   }, [announce]);
 
-  // Synchronise les créneaux de 2 heures et met à jour le compte à rebours
+  // Synchronise les créneaux de 30 minutes et met à jour le compte à rebours
   useEffect(() => {
     const tick = () => {
       setState((prev) => {
@@ -518,7 +518,7 @@ export default function App() {
               <li>
                 Chaque nouveau joueur commence avec{' '}
                 <b>{CONFIG.INITIAL_BOOSTERS} paquets offerts</b>, puis reçoit{' '}
-                <b>1 paquet toutes les 2 heures</b> (stock maximum :{' '}
+                <b>1 paquet toutes les 30 minutes</b> (stock maximum :{' '}
                 {CONFIG.STOCK_CAP_BOOSTERS} paquets, soit{' '}
                 {CONFIG.STOCK_CAP_CARDS} cartes en attente).
               </li>

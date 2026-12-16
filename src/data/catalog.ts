@@ -534,7 +534,7 @@ const MASTER_PAUL_RAW: Array<{
     id: 'MP-013',
     display_number: 20,
     rarity_id: 6,
-    name: 'Don',
+    name: 'Jon',
     facts: [
       'A probablement gagné le site',
       'A déjà failli provoquer une bagarre, motif : « je te déteste tu veux choper ma cousine »',
@@ -732,8 +732,8 @@ const FAIT_RAW: Array<{
     id: 'F-014',
     display_number: 39,
     rarity_id: 6,
-    name: 'Fait sur Don',
-    subject: 'Don',
+    name: 'Fait sur Jon',
+    subject: 'Jon',
     quote: '« Un petit Ricard. »',
   },
   {
@@ -764,8 +764,8 @@ const FAIT_RAW: Array<{
     id: 'F-018',
     display_number: 43,
     rarity_id: 1,
-    name: 'Fait sur Don',
-    subject: 'Don',
+    name: 'Fait sur Jon',
+    subject: 'Jon',
     quote: 'Bon ragoût avant Rosendal.',
   },
   {
@@ -1056,7 +1056,7 @@ export const CONFIG = {
   INITIAL_BOOSTERS: 3,
   STOCK_CAP_BOOSTERS: 10,
   STOCK_CAP_CARDS: 50,
-  SLOT_MS: 2 * 3600000, // 1 paquet toutes les 2 heures
+  SLOT_MS: 30 * 60000, // 1 paquet toutes les 30 minutes
 } as const;
 
 /**

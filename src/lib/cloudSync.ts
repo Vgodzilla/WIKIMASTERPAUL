@@ -181,7 +181,7 @@ export async function loadCloudState(
   };
 
   const hydrated: AppState = {
-    v: 2,
+    v: 3,
     pseudonym: cloudProfile.pseudonym,
     slot0Start: Number(cloudProfile.slot0_start) || Date.now(),
     offsetMs: 0,

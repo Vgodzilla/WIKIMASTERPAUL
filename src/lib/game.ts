@@ -26,7 +26,7 @@ export function defaultProfile(): UserProfile {
 export function freshState(): AppState {
   const now = Date.now();
   return {
-    v: 2,
+    v: 3,
     pseudonym: null,
     slot0Start: Math.floor(now / CONFIG.SLOT_MS) * CONFIG.SLOT_MS,
     offsetMs: 0,
@@ -58,21 +58,23 @@ export function loadState(): AppState {
     if (!raw) return freshState();
     const parsed = JSON.parse(raw) as Partial<AppState>;
     const now = Date.now();
-    const isLegacyV1 = (parsed.v ?? 1) < 2;
+    const isLegacySlot = (parsed.v ?? 1) < 3;
 
     const merged: AppState = {
       ...freshState(),
       ...parsed,
-      v: 2,
-      // Migration v1 -> v2 : recalage propre sur les créneaux de 2 heures
-      slot0Start: isLegacyV1
+      v: 3,
+      // Recalage propre sur les créneaux de 30 minutes lors d'un changement de cadence
+      slot0Start: isLegacySlot
         ? Math.floor(now / CONFIG.SLOT_MS) * CONFIG.SLOT_MS
         : (parsed.slot0Start ?? Math.floor(now / CONFIG.SLOT_MS) * CONFIG.SLOT_MS),
-      lastSlot: isLegacyV1 ? 0 : (parsed.lastSlot ?? 0),
+      lastSlot: isLegacySlot ? 0 : (parsed.lastSlot ?? 0),
       available: Math.min(
         CONFIG.STOCK_CAP_BOOSTERS,
         Math.max(
-          isLegacyV1 ? Math.max(parsed.available ?? 0, 1) : (parsed.available ?? 0),
+          (parsed.v ?? 1) < 2
+            ? Math.max(parsed.available ?? 0, 1)
+            : (parsed.available ?? 0),
           0,
         ),
       ),
@@ -152,7 +154,7 @@ export function nextSlotCountdown(state: AppState): string {
   const m = Math.floor((totalSec % 3600) / 60);
   const s = totalSec % 60;
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `${h}h ${pad(m)}m ${pad(s)}s`;
+  return h > 0 ? `${h}h ${pad(m)}m ${pad(s)}s` : `${m}m ${pad(s)}s`;
 }
 
 export function randInt(max: number): number {
