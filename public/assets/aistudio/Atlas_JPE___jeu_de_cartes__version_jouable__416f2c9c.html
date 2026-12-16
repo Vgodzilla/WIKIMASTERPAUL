@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0c">
+<title>Atlas JPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d0c; --panel:#121513; --panel2:#181b19; --line:#202522;
+  --ink:#f3f5f4; --muted:#7e807f; --soft:#a3a6a4;
+  --accent:#5EC8F8; --accent-dim:#2F7FA3; --accent-ink:#04202e;
+  --coral:#FF8A6B;
+  --r1:#8FA3B8; --r2:#3FBF9F; --r3:#3D7BFF; --r4:#A178FF; --r5:#E8B83C; --r6:#B79CFF;
+  --d1:#5E7388; --d2:#1F9C7E; --d3:#2559D8; --d4:#7A4FE0; --d5:#A87A0C; --d6:#8A5CF0;
+  --t1:#F2F6FA; --t2:#E8F8F2; --t3:#E5EFFF; --t4:#EEE8FF; --t5:#FFF4D8; --t6:#F6EEFF;
+  --title:"Outfit","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+h1,h2,h3,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app{height:100%;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 16px 28px}
+nav.tabs{width:100%;max-width:560px;margin:0 auto;display:flex;border-top:1px solid var(--line);background:#0f110f}
+nav.tabs button{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:600;color:var(--muted)}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current="page"]{color:var(--accent)}
+
+/* ---------- Écran « Ouvrir un paquet » (reproduit la capture de référence) ---------- */
+.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:30px;transition:opacity .4s ease}
+.home.gone{opacity:0}
+.home.fadein{animation:fadein .45s ease-out}
+.home h1{font-family:var(--title);font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-.005em}
+.home .sub{margin-top:12px;font-size:18px;line-height:1.3;color:var(--muted)}
+.home .link{margin-top:2px;min-height:36px;padding:0 10px;font-size:15px;color:var(--accent)}
+.pk{margin-top:77px;position:relative;transition:opacity .4s ease,filter .4s ease;
+  filter:drop-shadow(0 0 22px rgba(94,200,248,.30)) drop-shadow(0 0 54px rgba(94,200,248,.14))}
+.pk svg{display:block;width:165px;height:auto;overflow:visible}
+.pk.empty{opacity:.45;filter:none}
+.home.dim .pk{opacity:.5;filter:drop-shadow(0 0 12px rgba(94,200,248,.12))}
+.open{margin-top:57px;min-height:48px;padding:0 28px;font-family:var(--body);font-size:24px;font-weight:700;color:var(--accent);letter-spacing:-.005em;transition:opacity .3s}
+.open[disabled]{cursor:default}
+.open.loading{opacity:.6}
+.open.off{color:var(--muted)}
+.panel{margin-top:35px;min-width:204px;min-height:92px;padding:14px 22px 13px;border-radius:24px;background:var(--panel);border:1px solid #1d211e;display:flex;flex-direction:column;align-items:center;gap:1px}
+.panel .cnt{font-size:25px;font-weight:700;color:var(--muted);line-height:1.2}
+.panel .cnt b{color:var(--accent)}
+.panel .lbl{font-size:14.5px;color:var(--muted);font-weight:500}
+.panel .nxt{font-size:13px;color:var(--muted);margin-top:1px;white-space:nowrap}
+.panel .nxt b{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.demo-tag{position:fixed;z-index:30;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:12px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);border:1px solid #2a2f2c;border-radius:999px;padding:3px 10px;pointer-events:none}
+.warnline{margin-top:12px;font-size:13px;color:var(--coral);max-width:300px}
+.pending{margin-top:14px;min-height:44px;padding:0 18px;border:1px solid var(--accent-dim);border-radius:999px;color:var(--accent);font-weight:600;font-size:14.5px}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* ---------- Cartes (fond clair, nuances bleues très légères) ---------- */
+.card{--rc:var(--r1);--rd:var(--d1);--tint:var(--t1);position:relative;container-type:inline-size;aspect-ratio:360/525;width:100%;
+  border-radius:6.7%/4.6%;overflow:hidden;background:#fff;color:#0d1417;display:flex;flex-direction:column;text-align:left;isolation:isolate;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.5),0 0 26px color-mix(in srgb,var(--rc) 20%,transparent)}
+.r1{--rc:var(--r1);--rd:var(--d1);--tint:var(--t1)}
+.r2{--rc:var(--r2);--rd:var(--d2);--tint:var(--t2);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--rc) 65%,#fff),0 10px 30px rgba(0,0,0,.5),0 0 28px color-mix(in srgb,var(--rc) 24%,transparent)}
+.r3{--rc:var(--r3);--rd:var(--d3);--tint:var(--t3);box-shadow:0 0 0 2px var(--rc),0 10px 30px rgba(0,0,0,.5),0 0 32px color-mix(in srgb,var(--rc) 30%,transparent)}
+.r4{--rc:var(--r4);--rd:var(--d4);--tint:var(--t4);box-shadow:0 0 0 2px var(--rc),0 10px 30px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--rc) 36%,transparent)}
+.r5{--rc:var(--r5);--rd:var(--d5);--tint:var(--t5);box-shadow:0 0 0 3px var(--rc),0 10px 30px rgba(0,0,0,.5),0 0 40px color-mix(in srgb,var(--rc) 42%,transparent)}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.r6{--rc:var(--r6);--rd:var(--d6);--tint:var(--t6);border:3px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),#5EC8F8,#B79CFF,#FF9AC4,#FFD58A,#5EC8F8) border-box;
+  box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 44px rgba(183,156,255,.42)}
+.m-full .r6.live,.m-full .r6.play{animation:spin 7s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.c-img{position:relative;flex:0 0 45%;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--rc) 26%,#c9d5df),color-mix(in srgb,var(--rc) 10%,#e4ecf3))}
+.c-img .waves{position:absolute;inset:0;opacity:.45;background:repeating-radial-gradient(circle at 12% 118%,transparent 0 6cqw,rgba(255,255,255,.55) 6cqw 11cqw)}
+.c-img .holo{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(125deg,rgba(94,200,248,.55),rgba(183,156,255,.5) 35%,rgba(255,154,196,.5) 65%,rgba(255,213,138,.5))}
+.r4 .holo,.r5 .holo,.r6 .holo{opacity:.30;mix-blend-mode:soft-light}
+.c-img svg.emb{position:relative;width:34%;height:auto;color:#1c2830;opacity:.92}
+.c-badge{position:absolute;top:3.4cqw;left:3.4cqw;z-index:2;background:#fff;color:#0d1417;font-weight:800;font-size:max(10px,3.9cqw);line-height:1;padding:1.6cqw 2.5cqw;border-radius:2.4cqw}
+.c-pill{position:absolute;top:3.4cqw;right:3.4cqw;z-index:2;font-size:max(9px,3.3cqw);font-weight:800;line-height:1;padding:1.6cqw 2.4cqw;border-radius:999px;background:#0d1417;color:#fff;letter-spacing:.03em}
+.c-pill.new{background:var(--accent);color:var(--accent-ink)}
+.c-prov{position:absolute;left:3.4cqw;bottom:3cqw;z-index:2;font-size:max(9px,3cqw);font-weight:700;line-height:1;padding:1.5cqw 2.2cqw;border-radius:999px;background:rgba(255,244,214,.95);color:#6b4d00}
+.c-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:4cqw 4.2cqw 0;background:linear-gradient(180deg,var(--tint),#fff 88%)}
+.c-name{font-family:var(--title);font-weight:700;font-size:max(12px,5.7cqw);line-height:1.14;letter-spacing:-.005em}
+.c-sub{margin-top:.8cqw;font-size:max(10px,3.5cqw);color:#44525c;display:flex;align-items:center;gap:1.2cqw}
+.c-sub svg{width:3.8cqw;height:3.8cqw;flex:none}
+.c-desc{margin-top:1.8cqw;flex:1 1 auto;min-height:0;overflow-y:auto;font-size:max(10px,3.5cqw);line-height:1.45;color:#3b4a52;scrollbar-width:thin;padding-bottom:2cqw}
+.c-desc .kp{margin-top:1.6cqw;color:#1c2a33}
+.c-foot{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:2.6cqw 4.2cqw 3.2cqw;background:#fff;border-top:1px solid color-mix(in srgb,var(--rc) 30%,#d9e4ec);font-weight:700;font-size:max(10px,4cqw);color:var(--rd)}
+.c-stars{display:inline-flex;gap:.5cqw}
+.star{width:max(9px,4.4cqw);height:max(9px,4.4cqw);fill:currentColor}
+.star.off{opacity:.22}
+.c-id{color:#1c2a33}
+.sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.7) 50%,transparent 64%);transform:translateX(-130%);opacity:0}
+.m-full .play .sheen,.m-reduced .play .sheen{opacity:1}
+.m-full .r3.play .sheen{animation:sweep .9s ease-out}
+.m-full .r4.play .sheen,.m-full .r5.play .sheen,.m-full .r6.play .sheen{animation:sweep 1.1s ease-out}
+@keyframes sweep{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+.m-full .r5.play{animation:pulse 1.4s ease-out}
+.m-full .r6.play{animation:spin 7s linear infinite,pulse 1.6s ease-out}
+@keyframes pulse{0%{filter:brightness(1.0)}30%{filter:brightness(1.12)}100%{filter:brightness(1)}}
+
+/* ---------- Écran de révélation (carrousel de la vidéo) ---------- */
+.stage{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.stage.on{display:block}
+.stage.fadeout{animation:fadeout .3s ease-in forwards}
+@keyframes fadeout{to{opacity:0}}
+.rv{--cw:min(360px,86vw,calc((100dvh - 300px) * 0.6857));height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:12px 16px 20px}
+.rv-count{font-size:15px;color:var(--muted);letter-spacing:.01em}
+.rv-count b{color:var(--accent);font-size:19px;margin:0 3px;font-weight:700}
+.rv-card{width:var(--cw);aspect-ratio:360/525;perspective:1200px}
+.rv-ph{width:100%;height:100%;border-radius:24px;background:#161917;border:1px solid #1f2421}
+.rv-face{width:100%;height:100%}
+.rv-face.in{animation:cin .46s cubic-bezier(.2,.8,.2,1) both}
+.rv-face.out{animation:cout .2s ease-in both}
+@keyframes cin{from{opacity:0;transform:translateX(var(--dx)) rotateY(var(--ry)) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cout{to{opacity:0;transform:translateX(calc(var(--dx) * -1)) rotateY(calc(var(--ry) * -1)) scale(.97)}}
+.m-reduced .rv-face.in,.m-reduced .rv-face.out{animation:fadein .15s both}
+.m-none .rv-face.in,.m-none .rv-face.out{animation:none}
+.rv-ctrl{display:flex;align-items:center;gap:20px}
+.arrow{width:60px;height:60px;border-radius:50%;background:#1a1d1b;display:flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s}
+.arrow svg{width:24px;height:24px}
+.arrow:hover:not([disabled]){background:#242826}
+.arrow[disabled]{opacity:.35;cursor:default;background:#131513}
+.arrow.nx{background:#0f2230}
+.dots{display:flex;align-items:center;gap:2px}
+.dot{width:28px;height:44px;display:flex;align-items:center;justify-content:center}
+.dot i{display:block;width:14px;height:14px;border-radius:50%;background:#2a2d2b;transition:all .25s}
+.dot.seen i{background:#6b6f6d}
+.dot.cur i{background:var(--accent);width:20px;height:20px}
+.rv-main{min-width:232px;min-height:58px;padding:0 28px;border-radius:12px;font-weight:600;font-size:17px;background:var(--accent-dim);color:#06141c;transition:background .25s,transform .1s}
+.rv-main.go{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.rv-main:active{transform:scale(.98)}
+
+/* ---------- Collection (reproduit la collection de référence) ---------- */
+.wrap.full{max-width:none;padding:0 8px 28px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:28px}
+.ch h1{font-family:var(--title);font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-.01em}
+.sel{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid #2a2f2c;border-radius:12px;background:#121513;color:#d9dcda;font-weight:500;font-size:16px}
+.sel[aria-disabled="true"]{cursor:not-allowed;opacity:.85}
+.sel svg{width:20px;height:20px}
+.crow{display:flex;gap:10px;margin-top:31px;align-items:stretch}
+.search{flex:1;min-width:0;margin-right:5px;height:56px;border-radius:12px;border:1px solid #262a27;background:#171a18;color:var(--ink);padding:0 20px;font:400 18px var(--body)}
+.search::placeholder{color:#6f7371}
+select.dd{appearance:none;-webkit-appearance:none;height:56px;border-radius:12px;border:1px solid #262a27;color:var(--ink);font:600 17px var(--body);padding:0 46px 0 18px;cursor:pointer;
+  background:#131614 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a3a6a4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+select.dd option{background:#181b19;color:#f3f5f4}
+#tagSel{width:240px;flex:none}#sortSel{width:170px;flex:none}
+.rrow{display:flex;align-items:center;gap:4px;margin-top:7px;min-height:44px;flex-wrap:wrap;padding-left:4px}
+.rl{min-width:44px;height:36px;padding:0 10px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:15px;opacity:.9;transition:border-color .15s,opacity .15s}
+.rl:hover{opacity:1}
+.rl[aria-pressed="true"]{border-color:#c4cac6;color:#fff!important;opacity:1}
+.rl[data-rar="6"]{color:#C9B2FF}.rl[data-rar="5"]{color:#E8B83C}.rl[data-rar="4"]{color:#A178FF}
+.rl[data-rar="3"]{color:#6A9BFF}.rl[data-rar="2"]{color:#3FBF9F}.rl[data-rar="1"]{color:#9FB0C2}
+.rreset{margin-left:8px;color:#9a9d9b;font-size:14px;min-height:36px;padding:0 8px}
+.rreset:hover{color:#fff}
+.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin:40px 0 28px}
+.pbtn{min-height:46px;padding:0 20px;border-radius:12px;background:#1b1f1c;font-weight:500;font-size:17px;color:#fff;white-space:nowrap}
+.pbtn[disabled]{background:#111412;color:#5c5f5d;cursor:default}
+.pg{font-size:17px;color:#8a8d8b;font-variant-numeric:tabular-nums;min-width:112px;text-align:center;white-space:nowrap}
+.pg.loading{color:#c9ccca}
+.spin{display:inline-block;width:17px;height:17px;border-radius:50%;border:2.5px solid var(--accent);border-right-color:transparent;margin-right:8px;vertical-align:-3px;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.m-reduced .spin,.m-none .spin{animation:none}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:32px;padding:0 8px 8px;transition:opacity .2s}
+#cDyn.loading .cgrid{opacity:.25;pointer-events:none}
+.cgrid.swap{animation:swapin .22s ease-out}
+@keyframes swapin{from{opacity:.3}to{opacity:1}}
+.m-reduced .cgrid.swap,.m-none .cgrid.swap{animation:none}
+.cell{position:relative}
+.card-btn{display:block;width:100%;padding:0;border-radius:6.7%/4.6%;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+@media (hover:hover) and (pointer:fine){
+  .m-full .card-btn.tilt{--sc:1.045;transition:transform .09s linear,filter .2s ease;filter:brightness(1.07) drop-shadow(0 16px 24px rgba(0,0,0,.6));position:relative;z-index:3}
+}
+.page h1{font-family:var(--title);font-weight:700;font-size:32px;line-height:1.1;margin-top:28px}
+.empty{color:var(--muted);text-align:center;padding:56px 12px}
+.empty .btn{width:auto;display:inline-flex;align-items:center;justify-content:center;padding:0 26px;margin-top:16px}
+@media (max-width:1099px){.cgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}}
+@media (max-width:759px){
+  .wrap.full{padding:0 12px 28px}.cgrid{padding:0 0 8px}
+  .crow{flex-wrap:wrap;gap:10px;margin-top:18px}.search{flex:1 1 100%}
+  #tagSel,#sortSel{flex:1 1 calc(50% - 5px);width:auto;min-width:0}
+  .ch h1{font-size:30px}
+}
+@media (max-width:599px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pager{gap:8px;margin:28px 0 20px}.pbtn{padding:0 14px;font-size:16px}.pg{min-width:96px;font-size:16px}}
+
+/* carte « collection » : format 200 × 280 comme la référence, teintes de rareté plus marquées */
+.card.coll{aspect-ratio:200/280}
+.card.coll .c-img{flex-basis:45%;background:linear-gradient(165deg,color-mix(in srgb,var(--rc) 62%,#fff),color-mix(in srgb,var(--rc) 34%,#fff))}
+.card.coll .c-body{padding:3.4cqw 4.4cqw 0;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 20%,#fff),color-mix(in srgb,var(--rc) 7%,#fff))}
+.card.coll .c-name{font-size:max(13px,7.4cqw);line-height:1.12}
+.card.coll .c-sub{font-size:max(10.5px,5.2cqw);margin-top:1cqw}
+.card.coll .c-sub svg{width:5cqw;height:5cqw}
+.card.coll .c-desc{font-size:max(10.5px,5.3cqw);line-height:1.35;margin-top:1.4cqw;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;flex:none;padding-bottom:0}
+.card.coll .c-desc .kp,.card.coll .c-prov{display:none}
+.card.coll .c-badge{font-size:max(11px,6.2cqw);padding:2cqw 3.2cqw;border-radius:3cqw;top:4.2cqw;left:4.2cqw}
+.card.coll .c-pill{font-size:max(10px,5cqw);padding:2cqw 3.2cqw;top:4.2cqw;right:4.2cqw}
+.card.coll .c-foot{padding:3cqw 4.4cqw 3.6cqw;font-size:max(11px,6cqw)}
+.card.coll .star{width:max(10px,6.2cqw);height:max(10px,6.2cqw)}
+.card.coll .c-img svg.emb{width:40%}
+
+/* navigation : sur ordinateur, simple pastille flottante (pas de barre mobile) */
+@media (min-width:900px){
+  .demo-tag{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+  nav.tabs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:auto;max-width:none;border:1px solid var(--line);border-radius:999px;background:rgba(15,17,15,.94);padding:4px 8px;z-index:20}
+  nav.tabs button{flex:none;flex-direction:row;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-size:14px}
+  nav.tabs button svg{width:20px;height:20px}
+  nav.tabs button[aria-current="page"]{background:#171c19}
+  main{padding-bottom:84px}
+}
+
+/* ---------- Fiche détaillée ---------- */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.78);display:none}
+.sheet.on{display:block}
+.sheet-in{position:absolute;left:0;right:0;bottom:0;top:5%;max-width:560px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;overflow-y:auto;animation:rise .28s ease-out}
+.m-reduced .sheet-in,.m-none .sheet-in{animation:none}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet-head{position:relative;padding:22px 16px 20px;display:flex;justify-content:center}
+.sheet-close{position:absolute;top:8px;right:10px;width:48px;height:48px;border-radius:50%;background:#1a1d1b;font-size:18px;z-index:5}
+.sheet-nav{position:absolute;top:42%;width:46px;height:58px;background:#1a1d1b;border-radius:14px;font-size:22px;z-index:5}
+.sheet-nav.prev{left:8px}.sheet-nav.next{right:8px}
+.big-card{width:min(62vw,270px)}
+.big-card .card{touch-action:none}
+.info{padding:6px 20px 44px}
+.info h2{font-family:var(--title);font-size:26px;line-height:1.15;font-weight:700}
+.info h3{font-size:16px;margin:20px 0 6px;font-weight:700;color:var(--ink)}
+.info p{max-width:65ch;color:#d3d7d5}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{border-radius:999px;background:var(--panel2);border:1px solid var(--line);padding:3px 13px;font-size:13.5px;font-weight:600;color:var(--soft)}
+.note{background:#241f12;border:1px solid #5b4a1a;color:#f0dca0;border-radius:12px;padding:9px 13px;font-size:14px;margin:12px 0}
+.note.note-demo{background:#1e1a2b;border-color:#4a3f78;color:#d9ccff}
+.clamp{display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.more{color:var(--accent);font-weight:600;min-height:44px;padding:0}
+.keybox{background:var(--panel2);border-left:3px solid var(--accent);border-radius:8px;padding:11px 15px;margin-top:14px;color:#e6e9e7}
+.info a{color:var(--accent)}
+.info ul{padding-left:20px;margin:6px 0}
+.info li{margin:7px 0;color:#d3d7d5}
+.small{font-size:13px;color:var(--muted)}
+
+/* ---------- Rencontres / Infos ---------- */
+.page .lead{color:var(--muted);margin:8px 0 16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.box h2{font-family:var(--title);font-size:19px;margin-bottom:8px}
+.box p{color:#cfd3d1}
+.box ol,.box ul{margin:6px 0;padding-left:20px;color:#cfd3d1}
+.box li{margin:6px 0}
+.badge-ex{width:min(70%,250px);aspect-ratio:5/7;margin:14px auto 4px;border:1.5px dashed #2c322e;border-radius:20px;background:#f3f5f4;color:#0d1417;position:relative;padding:36px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.badge-ex::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:40px;height:8px;border-radius:6px;background:var(--bg)}
+.badge-ex .band{align-self:stretch;background:#0d1417;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px;border-radius:7px}
+.badge-ex .ph{width:42%;aspect-ratio:1;border-radius:50%;background:#e1e7eb;border:1.5px dashed #b5c0c8}
+.badge-ex .t{color:#55646d;font-size:14px}
+table.rar{width:100%;border-collapse:collapse;font-size:14px}
+table.rar td,table.rar th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;color:#cfd3d1}
+table.rar th{color:var(--muted);font-weight:600}
+table.rar .star{width:11px;height:11px;color:var(--accent)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.ghost-btn{min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:999px;font-weight:600;color:var(--ink);background:var(--panel2)}
+.warn-btn{border:1px solid #6b3a2c;color:#ffcbb9;border-radius:999px;min-height:48px;padding:0 20px;font-weight:600;background:#241613}
+
+/* ---------- Profil (reproduit le profil de référence ; la couleur du thème ne touche que cette page) ---------- */
+.pf{--tc:#34d399;max-width:none;padding:0 8px 28px;background:radial-gradient(70% 220px at 50% 0,color-mix(in srgb,var(--tc) 13%,transparent),transparent)}
+.pf>h1{font-family:var(--title);font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-.01em;padding-top:22px;margin:0}
+.pf-ban{position:relative;margin-top:24px;border-radius:24px;border:1px solid color-mix(in srgb,var(--tc) 50%,#0c0d0c);overflow:hidden;min-height:402px;padding:88px 26px 26px;
+  background:radial-gradient(130% 150% at 100% 0%,color-mix(in srgb,var(--tc) 52%,#0c0d0c),transparent 62%),linear-gradient(180deg,color-mix(in srgb,var(--tc) 17%,#0c0d0c),color-mix(in srgb,var(--tc) 9%,#0c0d0c));
+  box-shadow:0 18px 50px color-mix(in srgb,var(--tc) 10%,transparent)}
+.pf-ban .bn{position:absolute;inset:0;background-size:cover;background-position:center}
+.pf-ban .bn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.62))}
+.pf-ban>*:not(.bn){position:relative}
+.pf-tools{position:absolute!important;top:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;z-index:2}
+.pf-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tc) 30%,transparent);background:color-mix(in srgb,var(--tc) 14%,#0c0d0c);color:#f1f4f2;font-weight:600;font-size:15px}
+.pf-btn svg{width:18px;height:18px}
+.pf-btn:hover{background:color-mix(in srgb,var(--tc) 24%,#0c0d0c)}
+.pf-btn.go{background:var(--tc);border-color:var(--tc);color:#06110d;font-weight:700}
+.pf-av{width:130px;height:130px;border-radius:50%;border:4px solid var(--tc);background:#171a19;display:flex;align-items:center;justify-content:center;font-family:var(--title);font-weight:700;font-size:40px;color:var(--tc);letter-spacing:.01em}
+.pf-name{font-family:var(--title);font-weight:700;font-size:31px;line-height:1.15;margin-top:12px}
+.pf-group{margin-top:2px;font-size:16px;color:#d6dad8}
+.pf-stats{margin-top:3px;font-size:15px;color:#a8aca9}
+.pf-prompt{margin-top:22px;max-width:840px;border:1px dashed rgba(255,255,255,.22);border-radius:12px;padding:14px 20px;display:flex;gap:12px;align-items:center;color:#d3d7d5;font-size:17px;background:rgba(0,0,0,.18)}
+.pf-prompt svg{width:22px;height:22px;color:var(--tc);flex:none}
+.pf-bio{margin-top:20px;max-width:840px;font-size:17px;line-height:1.5;color:#e2e6e4;white-space:pre-wrap;overflow-wrap:anywhere}
+.pf-edit{max-width:640px;display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.pf-edit label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:#cfd4d1;font-weight:600}
+.pf-edit input,.pf-edit textarea{width:100%;border-radius:12px;border:1px solid color-mix(in srgb,var(--tc) 28%,#2a2f2c);background:rgba(0,0,0,.30);color:var(--ink);font:400 16px var(--body);padding:11px 14px}
+.pf-edit input{min-height:48px}
+.pf-edit textarea{min-height:104px;resize:vertical;line-height:1.45}
+.pf-edit .cnt{align-self:flex-end;font-size:12.5px;color:#9a9e9c;margin-top:-6px}
+.pf-err{color:#ffb4a0;font-size:14px;min-height:20px}
+.pf-theme{border:1px solid color-mix(in srgb,var(--tc) 22%,#2a2f2c);border-radius:12px;background:rgba(0,0,0,.30);padding:12px 14px}
+.pf-theme .th{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:#cfd4d1;margin-bottom:8px}
+.pf-theme .th b{color:var(--tc);font-weight:600}
+.sw-row{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.sw i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+.sw[aria-pressed="true"] i{box-shadow:0 0 0 2px #0c0d0c,0 0 0 4px #fff;transform:scale(1.08)}
+.pf-vit{margin-top:26px;border-radius:24px;border:1px solid color-mix(in srgb,var(--tc) 45%,#0c0d0c);padding:26px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 12%,#0c0d0c),color-mix(in srgb,var(--tc) 5%,#0c0d0c));box-shadow:0 14px 40px color-mix(in srgb,var(--tc) 8%,transparent)}
+.pf-vit h2{display:flex;align-items:center;gap:10px;font-family:var(--title);font-size:21px;font-weight:700}
+.pf-vit h2 svg{width:24px;height:24px;color:var(--tc)}
+.vit-sub{display:flex;align-items:center;gap:8px;margin-top:26px;color:var(--tc);font-weight:600;font-size:17px}
+.vit-sub button{width:44px;height:44px;border-radius:50%;color:#9a9e9c;display:inline-flex;align-items:center;justify-content:center}
+.vit-sub button:hover{color:#fff}
+.vit-sub svg{width:18px;height:18px}
+.vit-cards{display:flex;justify-content:center;flex-wrap:wrap;gap:33px;padding:12px 0 8px;min-height:120px}
+.vit-cards .card-btn{width:200px}
+.vit-empty{align-self:center;text-align:center;color:#b7bbb9;padding:30px 12px}
+.vit-empty .pf-btn{margin-top:14px}
+.pf-coll{margin-top:26px;width:100%;min-height:116px;border-radius:24px;border:1px solid color-mix(in srgb,var(--tc) 45%,#0c0d0c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:18px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 12%,#0c0d0c),color-mix(in srgb,var(--tc) 5%,#0c0d0c))}
+.pf-coll svg{width:38px;height:38px;color:var(--tc)}
+.pf-coll:hover{border-color:var(--tc)}
+.modal-in.wide{max-width:900px;max-height:90vh;display:flex;flex-direction:column}
+.pick-grid{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;padding:6px 4px 10px;margin:8px 0}
+.pick{position:relative;border-radius:6.7%/4.6%;padding:0;text-align:left;opacity:.62;transition:opacity .15s,transform .15s}
+.pick.on{opacity:1;transform:scale(1.02);outline:3px solid var(--accent);outline-offset:2px}
+.pick[disabled]{opacity:.3;cursor:not-allowed}
+.pick .chk{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:none;align-items:center;justify-content:center;z-index:4}
+.pick.on .chk{display:flex}
+.mbtns{display:flex;gap:10px;margin-top:10px}
+.mbtns .btn{margin-top:0}
+.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+@media (max-width:759px){
+  .pf{padding:0 12px 28px}
+  .pf-ban{padding:78px 16px 18px;min-height:0}
+  .pf-av{width:96px;height:96px;font-size:32px}
+  .pf-name{font-size:26px}
+  .pf-tools{left:12px;right:12px;top:12px;justify-content:flex-end}
+  .pf-btn{padding:0 12px;font-size:14px}
+  .vit-cards{gap:16px}.vit-cards .card-btn{width:min(200px,42vw)}
+  .pf-vit{padding:18px}
+}
+
+/* ---------- Infos : uniquement le pourcentage et le bouton de réinitialisation ---------- */
+.infos{max-width:520px!important;text-align:center}
+.infos .pct{margin:44px auto 36px}
+.infos .num{font-family:var(--title);font-weight:700;font-size:72px;line-height:1;color:var(--accent)}
+.infos .num span{font-size:40px;margin-left:4px}
+.infos .lbl{margin-top:10px;font-size:19px;color:var(--soft);font-weight:500}
+.infos .bar{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:22px auto 0;max-width:360px}
+.infos .bar i{display:block;height:100%;background:var(--accent);transition:width .4s ease-out}
+.m-reduced .infos .bar i,.m-none .infos .bar i{transition:none}
+
+/* ---------- Fenêtres ---------- */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal-in{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;max-width:420px;width:100%}
+.modal-in h2{font-family:var(--title);font-size:23px;margin-bottom:8px}
+.modal-in p,.modal-in li{color:#cfd3d1}
+.modal-in input{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;margin:12px 0 4px}
+.err{color:#ffb4a0;min-height:22px;font-size:14px}
+.btn{width:100%;min-height:54px;border-radius:14px;font-weight:700;font-size:17px;background:var(--accent);color:var(--accent-ink);margin-top:8px}
+@media (max-width:600px){
+  .home h1{font-size:34px}
+  .home .sub{font-size:16px}
+  .pk{margin-top:40px}
+  .open{margin-top:34px}
+  .panel{margin-top:28px}
+}
+</style>
+<script type='text/javascript' nonce='qvV30IBuH+j9fGMcEh4nIw==' src='https://9c5c94ed-e18d-4617-9d4d-08efb19ffb80.frame.claudeusercontent.com/g1_W9ptNWBRaW917hJx0xEvCuWld-MmpQKvtk28kthgqKe5sAmRuSyGMv67dBqFadJSw4cWwWjGrrq2xuex0kStzQnnCVzH5tPCQQyHD62gyQxebxoUNuvolz5Y80aMpijQpjggZet2AC1Qe3dMp3cwarK_M0NMVNRkjGd05LbD-c_TVkRFJtEfl2yWeYtOaiXq5iSSgtaFRPEtLhPHMkqmxhM_f3X2qgo6eBKvqJt36NsARxvQAcMtKlJ5g3HjJEZacBVh-1xIqKT-O108PeI4Wn1xaZ-pTR3ry5grjEz2a_NkCfu8PeWUQFOz9vrH_AeXepLctqY3caF9B4VLsrWId0ujEwG2i2v8cLfXf8aPoi8WFleCjSppdWehysITHhcwKvaUOgSRJgIjM7W2hnHFUojXudbknVamP8EiVAsh2hemleSOaLIRsfqOuvj0FFxl3lRzwS1nrNcys4b1yG0g18wPwiTThYBS9C-YUxI2-2sCMyfZJC8GSrXl6fB7WGWA9nz3libcrqF0hW2nq3bcw9LPmQl8t2w6LqkZFiErMG7SnH38ClhllOgeU_jb5D5UCa-cw3Uk8RKTff8-wg6blJ6TxeixUjl6U053zIkZ7mHYhR2v4HA'></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewbox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></symbol>
+</svg>
+<span class="demo-tag" title="Les paquets et les cartes sont simulés sur cet appareil">DÉMO</span>
+<div id="app">
+  <main id="view" tabindex="-1"></main>
+  <nav class="tabs" aria-label="Navigation principale">
+    <button data-tab="paquets"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 3.5v11L17 21H7l1-3.5v-11z"/><path d="M10 11.5h4"/></svg>Paquets</button>
+    <button data-tab="collection"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>Collection</button>
+    <button data-tab="rencontres"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c0-2 1.8-3 4-3s4 1 4 3M10 3v2h4V3"/></svg>Rencontres</button>
+    <button data-tab="profil"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profil</button>
+    <button data-tab="infos"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Infos</button>
+  </nav>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail de la carte"></div>
+
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="Révélation des cartes">
+  <div class="rv">
+    <p class="rv-count" id="rvCount"></p>
+    <div class="rv-card" id="rvCard"></div>
+    <div class="rv-ctrl">
+      <button class="arrow" id="prevBtn" aria-label="Carte précédente"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow nx" id="nextBtn" aria-label="Carte suivante"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button class="rv-main" id="mainBtn"></button>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<noscript>Cette page demande JavaScript pour fonctionner.</noscript>
+
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   DONNÉES : catalogue du lot 1 (fiches PROVISOIRES) + 3 cartes de démonstration
+   ============================================================ */
+var LOT1 = [{"id": "A-001", "display_number": 1, "category_id": "A", "subcategory": "penseurs de la ville", "rarity_id": 1, "name": "Jane Jacobs", "short_description": "Journaliste et militante américano-canadienne, Jane Jacobs (1916-2006) a défendu une ville vivante, à hauteur de rue et d’habitants, face aux grands projets d’urbanisme de l’après-guerre.", "long_description": "Née à Scranton (Pennsylvanie) le 4 mai 1916, morte à Toronto le 25 avril 2006, Jane Jacobs n’était pas urbaniste de formation : elle écrivait et militait. Son livre The Death and Life of Great American Cities (1961) invite les aménageurs de l’après-guerre à penser la communauté et l’échelle humaine. En 1961, elle présidait un collectif d’habitants de Greenwich Village, à New York, qui se mobilisait pour le quartier. Aujourd’hui encore, des promenades citoyennes appelées « Jane’s Walk » portent son nom.", "key_points": ["Une ville se comprend d’abord depuis la rue et ceux qui l’habitent."], "sources": [{"title": "ArchDaily, Spotlight: Jane Jacobs", "source_type": "complementary", "consulted": true, "url": "https://www.archdaily.com/502096/happy-birthday-jane-jacobs", "verified_on": "2026-11-08"}, {"title": "EBSCO Research Starters, Jane Jacobs", "source_type": "complementary", "consulted": true, "url": "https://ebsco.com/research-starters/biography/jane-jacobs", "verified_on": "2026-11-08"}, {"title": "Planetizen, Happy 100th Birthday Jane Jacobs (4 mai 2016)", "source_type": "complementary", "consulted": true, "url": "https://dev.planetizen.com/node/86083/happy-100th-birthday-jane-jacobs", "verified_on": "2026-11-08"}, {"title": "Wikimedia Commons, catégorie Jane Jacobs", "source_type": "complementary", "consulted": true, "url": "https://commons.wikimedia.org/wiki/Category:Jane_Jacobs", "verified_on": "2026-11-08"}], "editorial_status": "to_verify"}, {"id": "A-002", "display_number": 2, "category_id": "A", "subcategory": "géographes", "rarity_id": 3, "name": "Jean Gottmann", "short_description": "Géographe français né à Kharkiv, Jean Gottmann (1915-1994) a popularisé le terme « Mégalopolis » pour désigner la vaste région urbaine qui s’étire de Boston à Washington.", "long_description": "Né le 10 octobre 1915 à Kharkiv, Jean Gottmann arrive à Paris en 1921 et devient assistant de recherche en géographie économique à la Sorbonne. Il se réfugie ensuite aux États-Unis, où il enseigne notamment à l’université Johns Hopkins (1943-1948). Son livre Megalopolis: The Urbanized Northeastern Seaboard of the United States (1961) analyse la côte nord-est américaine, de Boston à Washington, comme un chapelet de villes qui tendent à fusionner en une immense conurbation littorale. Il publie aussi en France Essais sur l’aménagement de l’espace habité (1966). Professeur de géographie à l’université d’Oxford de 1968 à 1983, il y meurt le 28 février 1994.", "key_points": ["Les grandes villes forment des régions urbaines en réseau, ici le long d’une côte."], "sources": [{"title": "Wikipédia anglais, Jean Gottmann (porte d’entrée)", "source_type": "complementary", "consulted": true, "url": "https://en.wikipedia.org/wiki/Jean_Gottmann", "verified_on": "2026-11-08"}, {"title": "Revue Conflits, Les penseurs de la géographie urbaine", "source_type": "complementary", "consulted": true, "url": "https://www.revueconflits.com/penseurs-geographie-urbaine-florian-louis", "verified_on": "2026-11-08"}, {"title": "Sanguin et Prevelakis, Annales de géographie, 1996 (citée, non consultée)", "source_type": "scientific", "consulted": false, "url": "https://www.persee.fr/doc/geo_0003-4010_1996_num_105_587_20728"}, {"title": "Megalopolis, MIT Press (cité, non consulté)", "source_type": "scientific", "consulted": false}, {"title": "New York Times, nécrologie du 2 mars 1994 (citée, non consultée)", "source_type": "complementary", "consulted": false}], "editorial_status": "to_verify"}, {"id": "C-001", "display_number": 3, "category_id": "C", "subcategory": "ingénierie territoriale (établissement public)", "rarity_id": 3, "name": "Cerema", "short_description": "Le Cerema est un établissement public qui appuie l’État et les collectivités sur les risques, l’environnement, la mobilité et l’aménagement.", "long_description": "Cerema signifie « Centre d’études et d’expertise sur les risques, l’environnement, la mobilité et l’aménagement ». Créé par la loi du 28 mai 2013, il est opérationnel depuis le 1er janvier 2014 : il réunit alors les compétences de onze services de l’État, avec un siège à Bron. C’est un établissement public à caractère administratif placé sous la tutelle de ministères chargés de la transition écologique et de l’aménagement. Son statut a été modifié par un décret de juin 2022, avec l’ambition de travailler à la fois pour l’État et pour les collectivités. Parmi ses productions utiles aux urbanistes : l’inventaire national des friches, Cartofriches.", "key_points": ["Un opérateur public d’expertise technique présent dans de nombreux projets d’aménagement."], "sources": [{"title": "AIDA-INERIS, loi n° 2013-431 du 28 mai 2013", "source_type": "institutional", "consulted": true, "url": "https://aida.ineris.fr/node/26647", "verified_on": "2026-11-08"}, {"title": "DEAL de Guadeloupe, présentation du Cerema", "source_type": "institutional", "consulted": true, "url": "https://www.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/01_presentation_cerema.pdf", "verified_on": "2026-11-08"}, {"title": "Aides-territoires, fiche partenaire Cerema", "source_type": "institutional", "consulted": true, "url": "https://aides-territoires.beta.gouv.fr/partenaires/58-cerema/", "verified_on": "2026-11-08"}, {"title": "Documentation Cartofriches", "source_type": "institutional", "consulted": true, "url": "https://doc-datafoncier.cerema.fr/doc/export/513", "verified_on": "2026-11-08"}], "editorial_status": "to_verify"}, {"id": "E-001", "display_number": 4, "category_id": "E", "subcategory": "environnement et planification", "rarity_id": 1, "name": "Zéro artificialisation nette (ZAN)", "short_description": "Le ZAN vise à réduire de moitié l’artificialisation des sols entre 2021 et 2031, puis à ne plus artificialiser « net » d’ici 2050 : un hectare bétonné doit être compensé par un hectare renaturé.", "long_description": "L’objectif a été fixé par la loi Climat et Résilience du 22 août 2021 : diviser par deux le rythme d’artificialisation sur 2021-2031, puis atteindre l’absence d’artificialisation nette en 2050. Les territoires déclinent ces objectifs dans leurs documents de planification et d’urbanisme. Une loi de 2023 en a assoupli les modalités sans en changer les objectifs. Situation en 2026 : la loi n° 2026-403 du 26 mai 2026 de simplification de la vie économique devait l’assouplir de nouveau (par exemple en autorisant les collectivités à dépasser jusqu’à 20 % de leur enveloppe foncière). Le Conseil constitutionnel, par sa décision n° 2026-903 DC du 21 mai 2026, a censuré ces dispositions comme « cavaliers législatifs » : le cadre applicable aux communes et intercommunalités reste donc celui des lois de 2021 et 2023.", "key_points": ["Deux dates (2031, 2050), un principe (compenser par la renaturation), et un cadre qui bouge : toujours vérifier la version en vigueur."], "sources": [{"title": "AURG, veille Légibase sur la loi de simplification", "source_type": "complementary", "consulted": true, "url": "https://veille.aurg.fr/paysages-patrimoines/zero-artificialisation-nette-la-loi-de-simplification-de-la-vie-economique-rebat-elle-les-cartes-de-la-strategie-fonciere-des-collectivites/", "verified_on": "2026-11-08"}, {"title": "APVF, ZFE/ZAN : le retour après la décision du Conseil constitutionnel", "source_type": "complementary", "consulted": true, "url": "https://www.apvf.asso.fr/actualite_evenement/zfe-zan-le-retour-apres-la-decision-du-conseil-constitutionnel/", "verified_on": "2026-11-08"}, {"title": "La Gazette des communes, 21 mai 2026", "source_type": "complementary", "consulted": true, "url": "https://www.lagazettedescommunes.com/1037434/zfe-zan-le-conseil-constitutionnel-censure-la-loi-simplification-de-la-vie-economique/", "verified_on": "2026-11-08"}, {"title": "Banque des Territoires, loi de simplification de la vie économique", "source_type": "complementary", "consulted": true, "url": "https://www.banquedesterritoires.fr/loi-de-simplification-de-la-vie-economique-socialistes-et-ecologistes-saisissent-le-conseil", "verified_on": "2026-11-08"}, {"title": "Sénat, proposition de loi n° 205", "source_type": "institutional", "consulted": true, "url": "https://conferenceconsensuslogement.senat.fr/leg/ppl22-205.pdf", "verified_on": "2026-11-08"}, {"title": "Pleinchamp, rapport FNH sur le ZAN", "source_type": "complementary", "consulted": true, "url": "https://www.pleinchamp.com/actualite/selon-la-fnh-le-zero-artificialisation-nette-est-enterre-sous-le-beton", "verified_on": "2026-11-08"}], "editorial_status": "to_verify"}, {"id": "E-002", "display_number": 5, "category_id": "E", "subcategory": "littoral et risques", "rarity_id": 2, "name": "Recul du trait de côte", "short_description": "Le recul du trait de côte est le déplacement vers l’intérieur des terres de la limite entre mer et terre ; les communes les plus exposées doivent désormais l’intégrer dans leur urbanisme.", "long_description": "Le trait de côte peut reculer sous l’effet de l’érosion, aggravée par l’élévation du niveau de la mer. La loi Climat et Résilience (22 août 2021) prévoit une liste, fixée par décret, des communes qui doivent adapter leur urbanisme : la première liste date du décret n° 2022-750 du 29 avril 2022 (126 communes volontaires). Un décret publié le 17 février 2026 a porté la liste à 363 communes. Ces communes doivent cartographier l’exposition à 30 ans et entre 30 et 100 ans (carte locale d’exposition, sauf si un plan de prévention des risques littoraux en tient lieu), et la traduire dans leur PLU. Elles peuvent aussi utiliser un droit de préemption spécifique et le bail réel d’adaptation à l’érosion côtière. Pour les autorisations d’urbanisme déposées depuis le 16 avril 2026, une consignation financière est exigée pour certaines constructions en zone exposée à 30-100 ans.", "key_points": ["Deux horizons (30 ans, 30-100 ans), une liste de communes, et des outils pour gérer l’exposition."], "sources": [{"title": "vie-publique.fr, consultation sur le projet de décret", "source_type": "institutional", "consulted": true, "url": "https://www.vie-publique.fr/consultations/305219-decret-liste-des-communes-phenomenes-hydrosedimentaires", "verified_on": "2026-11-08"}, {"title": "Maire-info, édition du 17 février 2026 (lien à reprendre)", "source_type": "complementary", "consulted": true, "verified_on": "2026-11-08"}, {"title": "Actu-Juridique, cartographie des traits de côte (29 juillet 2025)", "source_type": "complementary", "consulted": true, "url": "https://www.actu-juridique.fr/breves/immobilier/mise-en-place-par-les-collectivites-de-la-cartographie-des-traits-de-cotes/", "verified_on": "2026-11-08"}, {"title": "DREAL Hauts-de-France, fiche consignation", "source_type": "institutional", "consulted": true, "url": "https://www.hauts-de-france.developpement-durable.gouv.fr/IMG/pdf/consignation.pdf", "verified_on": "2026-11-08"}, {"title": "Cerema, REX Villes littorales résilientes", "source_type": "institutional", "consulted": true, "url": "https://www.energiesdelamer.eu/wp-content/uploads/2025/06/CEREMA-Rex__Villes_Littorales_Resilientes.pdf", "verified_on": "2026-11-08"}], "editorial_status": "to_verify"}, {"id": "E-003", "display_number": 6, "category_id": "E", "subcategory": "documents d’urbanisme", "rarity_id": 1, "name": "PLUi (plan local d’urbanisme intercommunal)", "short_description": "Le PLUi est un plan d’urbanisme élaboré à l’échelle d’une intercommunalité : un projet commun d’aménagement et des règles qui précisent où et comment construire.", "long_description": "Établi à l’échelle d’un groupement de communes (EPCI), le PLUi fixe un projet global d’urbanisme et d’aménagement, puis traduit ce projet en règles d’utilisation des sols. Il comprend un rapport de présentation (diagnostic), un projet d’aménagement et de développement durables (PADD), des orientations d’aménagement et de programmation (OAP), un règlement écrit et graphique, et des annexes. Les OAP exposent la manière dont la collectivité souhaite mettre en valeur ou aménager des quartiers ou des secteurs. Une fois approuvé, le PLUi remplace les documents d’urbanisme communaux existants (PLU, cartes communales, règlement national d’urbanisme). Il doit être compatible avec le SCoT, se projette à 10-15 ans et doit être évalué au plus tard neuf ans après sa mise en application.", "key_points": ["Le PADD est le projet ; les OAP et le règlement sont les règles opposables."], "sources": [{"title": "Ministère, Club PLUi (journée DGALN)", "source_type": "institutional", "consulted": true, "url": "https://www.club-plui.logement.gouv.fr/IMG/pdf/131108_PLUi_Journee_Bourgogne-DGALN-PLUi_et_Club_PLUi_cle0e1a13.pdf", "verified_on": "2026-11-08"}, {"title": "DGALN, diaporama Le PLU(i)", "source_type": "institutional", "consulted": true, "url": "https://www.martinique.developpement-durable.gouv.fr/IMG/pdf/diaporama1_-_le_plu.pdf", "verified_on": "2026-11-08"}, {"title": "CETE de l’Ouest, contexte de la planification", "source_type": "institutional", "consulted": true, "url": "https://www.pays-de-la-loire.developpement-durable.gouv.fr/IMG/pdf/1_contexte_planification_urba_seminaire_300112.pdf", "verified_on": "2026-11-08"}, {"title": "AUDAP, le PLUi, projet communautaire", "source_type": "complementary", "consulted": true, "url": "https://audap.org/fileadmin/2-Ressources/mediatheque/etudes/fichiers/amu_4p_plui_projetcommunautaire_2022.pdf", "verified_on": "2026-11-08"}, {"title": "Communauté de communes du Haut-Béarn, PLUi et PADD", "source_type": "institutional", "consulted": true, "url": "https://www.hautbearn.fr/fileadmin/documents/actus/Urbanisme/PLUi_CCHB__Re__unions_publiques_PADD_avril_2024.pdf", "verified_on": "2026-11-08"}], "editorial_status": "to_verify"}, {"id": "E-004", "display_number": 7, "category_id": "E", "subcategory": "documents d’urbanisme", "rarity_id": 2, "name": "SCoT (schéma de cohérence territoriale)", "short_description": "Le SCoT est un document de planification stratégique, à environ 20 ans, qui met en cohérence les choix d’aménagement de plusieurs intercommunalités.", "long_description": "Créés par la loi SRU de décembre 2000, les SCoT sont des documents de planification stratégique à long terme, environ 20 ans. Ils sont élaborés par un EPCI ou un syndicat mixte et couvrent une grande échelle, souvent une aire urbaine. Le SCoT est dit « intégrateur » : il intègre les documents supérieurs (SDAGE, SAGE, SRCE, SRADDET), si bien que les PLU, PLUi et cartes communales n’ont à se référer qu’à lui. Un guide du ministère signale que le contenu du SCoT évolue (apparition d’un projet d’aménagement stratégique, PAS, à la place du PADD).", "key_points": ["Le SCoT fixe la vision à grande échelle ; le PLUi doit lui être compatible."], "sources": [{"title": "DDT du Cher, Portrait de la planification (janvier 2023)", "source_type": "institutional", "consulted": true, "url": "https://www.cher.gouv.fr/index.php/contenu/telechargement/24710/169586/file/Portrait_Planification_Janv2023.pdf", "verified_on": "2026-11-08"}, {"title": "Club PLUi, guide SCoT-PLUi", "source_type": "institutional", "consulted": true, "url": "https://www.club-plui.logement.gouv.fr/IMG/pdf/scotplui_vf.pdf", "verified_on": "2026-11-08"}, {"title": "CETE de l’Ouest, contexte de la planification", "source_type": "institutional", "consulted": true, "url": "https://www.pays-de-la-loire.developpement-durable.gouv.fr/IMG/pdf/1_contexte_planification_urba_seminaire_300112.pdf", "verified_on": "2026-11-08"}], "editorial_status": "to_verify"}];
+var DEMO = [
+  { id:'D-004', display_number:8, category_id:'E', subcategory:'démonstration', rarity_id:4, name:'Carte de démonstration : Super rare',
+    short_description:'Emplacement réservé à une future carte réelle.',
+    long_description:'Cette carte de démonstration n’a aucun contenu réel : elle permet seulement de voir l’effet visuel d’une carte Super rare dans le jeu. Elle sera remplacée par une vraie carte du catalogue validé.',
+    key_points:['Illustre l’effet visuel de cette rareté.'], sources:[], demo:true },
+  { id:'D-005', display_number:9, category_id:'E', subcategory:'démonstration', rarity_id:5, name:'Carte de démonstration : Ultra rare',
+    short_description:'Emplacement réservé à une future carte réelle.',
+    long_description:'Cette carte de démonstration n’a aucun contenu réel : elle permet seulement de voir l’effet visuel d’une carte Ultra rare dans le jeu. Elle sera remplacée par une vraie carte du catalogue validé.',
+    key_points:['Illustre l’effet visuel de cette rareté.'], sources:[], demo:true },
+  { id:'D-006', display_number:10, category_id:'E', subcategory:'démonstration', rarity_id:6, name:'Carte de démonstration : Légendaire',
+    short_description:'Emplacement réservé à une future carte réelle.',
+    long_description:'Cette carte de démonstration n’a aucun contenu réel : elle permet seulement de voir l’effet visuel d’une carte Légendaire dans le jeu. Elle sera remplacée par une vraie carte du catalogue validé.',
+    key_points:['Illustre l’effet visuel de cette rareté.'], sources:[], demo:true }
+];
+var CATALOG = LOT1.map(function (c) { c.provisional = true; c.is_drawable = true; return c; })
+  .concat(DEMO.map(function (c) { c.is_drawable = true; return c; }));
+var BY_ID = {}; CATALOG.forEach(function (c) { BY_ID[c.id] = c; });
+
+/* ============================================================
+   RÈGLES DU JEU (inchangées par la refonte graphique)
+   ============================================================ */
+var CONFIG = { CARDS_PER_BOOSTER:5, BOOSTERS_PER_SLOT:5, STOCK_CAP_CARDS:30, SLOT_MS:3600000 };
+CONFIG.STOCK_CAP_BOOSTERS = Math.floor(CONFIG.STOCK_CAP_CARDS / CONFIG.CARDS_PER_BOOSTER); // 6 paquets
+var DRAW = {
+  standard:   [550000, 250000, 120000, 50000, 25000, 5000],
+  guaranteed: [0,      600000, 250000, 90000, 45000, 15000]
+};
+['standard', 'guaranteed'].forEach(function (k) {
+  var s = DRAW[k].reduce(function (a, b) { return a + b; }, 0);
+  if (s !== 1000000) throw new Error('Table de probabilités invalide : ' + k + ' = ' + s);
+});
+var CATS = {
+  A:{ label:'Personnalité', icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>' },
+  B:{ label:'Métier', icon:'<path d="M3 17h18M5 17v-3a7 7 0 0 1 14 0v3M12 7V4"/>' },
+  C:{ label:'Organisme', icon:'<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M3 10l9-6 9 6"/>' },
+  D:{ label:'Territoire', icon:'<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>' },
+  E:{ label:'Concept', icon:'<path d="M4 20V4l16 16H4z"/><path d="M4 13h4M4 9h2M13 20v-3M17 20v-6"/>' }
+};
+var RAR = { 1:{ label:'Commune', ab:'C' }, 2:{ label:'Peu commune', ab:'PC' }, 3:{ label:'Rare', ab:'R' },
+            4:{ label:'Super rare', ab:'SR' }, 5:{ label:'Ultra rare', ab:'UR' }, 6:{ label:'Légendaire', ab:'L' } };
+
+function randInt(max) {
+  var lim = Math.floor(0x100000000 / max) * max, a = new Uint32Array(1), x;
+  do { crypto.getRandomValues(a); x = a[0]; } while (x >= lim);
+  return x % max;
+}
+function pickWeighted(weights) {
+  var total = weights.reduce(function (a, b) { return a + b; }, 0);
+  var r = randInt(total), acc = 0;
+  for (var i = 0; i < weights.length; i++) { acc += weights[i]; if (r < acc) return i; }
+  return weights.length - 1;
+}
+function drawBooster(catalog) {
+  var picked = [], used = {};
+  for (var pos = 0; pos < CONFIG.CARDS_PER_BOOSTER; pos++) {
+    var kind = pos === CONFIG.CARDS_PER_BOOSTER - 1 ? 'guaranteed' : 'standard';
+    var pools = [1,2,3,4,5,6].map(function (r) {
+      return catalog.filter(function (c) { return c.rarity_id === r && c.is_drawable && !used[c.id]; });
+    });
+    var w = DRAW[kind].map(function (p, i) { return pools[i].length ? p : 0; });
+    if (w.reduce(function (a, b) { return a + b; }, 0) === 0) w = DRAW.standard.map(function (p, i) { return pools[i].length ? p : 0; });
+    if (w.reduce(function (a, b) { return a + b; }, 0) === 0) throw new Error('Catalogue insuffisant');
+    var ri = pickWeighted(w);
+    var card = pools[ri][randInt(pools[ri].length)];
+    used[card.id] = true;
+    picked.push({ id: card.id, rarity: card.rarity_id });
+  }
+  return picked.slice().sort(function (a, b) { return a.rarity - b.rarity; });
+}
+
+/* ============================================================
+   ÉTAT (stockage local : démonstration uniquement)
+   ============================================================ */
+var KEY = 'atlas-jpe-demo-v1';
+var state = null;
+function loadState() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* stockage indisponible */ } }
+function freshState() {
+  var now = Date.now();
+  return { v:1, pseudonym:null, slot0Start: Math.floor(now / CONFIG.SLOT_MS) * CONFIG.SLOT_MS, offsetMs:0,
+    lastSlot:-1, available:0, collection:{}, openings:[], settings:{ motion:null } };
+}
+function nowV() { return Date.now() + state.offsetMs; }
+function currentSlot() { return Math.floor((nowV() - state.slot0Start) / CONFIG.SLOT_MS); }
+function sync() {
+  var cur = currentSlot(), credited = [];
+  for (var s = state.lastSlot + 1; s <= cur; s++) {
+    var room = Math.max(0, CONFIG.STOCK_CAP_BOOSTERS - state.available);
+    var c = Math.min(CONFIG.BOOSTERS_PER_SLOT, room);
+    state.available += c; state.lastSlot = s;
+    credited.push({ slot:s, granted:CONFIG.BOOSTERS_PER_SLOT, credited:c });
+  }
+  if (credited.length) save();
+  return credited;
+}
+function nextSlotLabel() {
+  var t = state.slot0Start + (currentSlot() + 1) * CONFIG.SLOT_MS;
+  return new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', hour:'2-digit', minute:'2-digit' }).format(new Date(t)).replace(':', ' h ');
+}
+function uid() { return 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function openBooster() {
+  sync();
+  if (state.available < 1) return null;
+  var drawn = drawBooster(CATALOG);
+  var at = nowV(), cards = [];
+  drawn.forEach(function (d) {
+    var e = state.collection[d.id];
+    cards.push({ id:d.id, rarity:d.rarity, isNew:!e });
+    if (e) { e.q += 1; e.last = at; } else { state.collection[d.id] = { q:1, first:at, last:at }; }
+  });
+  state.available -= 1;
+  var op = { id:uid(), at:at, cards:cards, revealed:false };
+  state.openings.push(op); save();
+  return op;
+}
+function pendingOps() { return state.openings.filter(function (o) { return !o.revealed; }); }
+function motion() {
+  if (state.settings.motion) return state.settings.motion;
+  return (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'reduced' : 'full';
+}
+function applyMotion() { var c = document.documentElement.classList; c.remove('m-full', 'm-reduced', 'm-none'); c.add('m-' + motion()); }
+function dur(ms) { return motion() === 'none' ? 0 : (motion() === 'reduced' ? Math.min(ms, 120) : ms); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+/* ============================================================
+   OUTILS D’AFFICHAGE
+   ============================================================ */
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function say(t) { var l = $('live'); l.textContent = ''; setTimeout(function () { l.textContent = t; }, 30); }
+function svgIcon(cat) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CATS[cat].icon + '</svg>'; }
+function stars(n) {
+  var s = '<span class="c-stars" aria-hidden="true">';
+  for (var i = 1; i <= 6; i++) s += '<svg class="star' + (i <= n ? '' : ' off') + '" viewBox="0 0 24 24"><use href="#star"/></svg>';
+  return s + '</span>';
+}
+function fmtWhen(ms) {
+  return new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })
+    .format(new Date(ms)).replace(', ', ' à ').replace(':', ' h ');
+}
+function numLabel(c) { return '#' + String(c.display_number).padStart(2, '0'); }
+// Emblème du jeu (boussole) : même dessin que le logo du paquet
+function emblem() {
+  return '<svg class="emb" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="2.4" opacity=".75"/><circle cx="50" cy="50" r="33" stroke="currentColor" stroke-width="1.2" opacity=".4"/><path d="M50 12l8 30 30 8-30 8-8 30-8-30-30-8 30-8z" fill="currentColor"/></svg>';
+}
+
+function cardFace(c, o) {
+  o = o || {};
+  var cat = CATS[c.category_id], r = c.rarity_id;
+  var label = 'Carte ' + c.name + ', ' + cat.label + ', rareté ' + RAR[r].label + ', ' + r + ' étoile' + (r > 1 ? 's' : '') + ' sur 6' + (o.qty > 1 ? ', ' + o.qty + ' exemplaires' : '');
+  var kp = (c.key_points && c.key_points[0]) || '';
+  var pill = o.isNew ? '<span class="c-pill new">NOUVELLE</span>' : (o.qty > 1 ? '<span class="c-pill">×' + o.qty + '</span>' : '');
+  return '<div class="card r' + r + (o.coll ? ' coll' : '') + (o.live ? ' live' : '') + '" role="img" aria-label="' + esc(label) + '">' +
+    '<div class="c-img"><i class="waves"></i><i class="holo"></i>' + emblem() + '<span class="c-badge">' + RAR[r].ab + '</span>' + pill +
+    (c.provisional ? '<span class="c-prov">Provisoire</span>' : '') + '<i class="sheen"></i></div>' +
+    '<div class="c-body"><div class="c-name">' + esc(c.name) + '</div>' +
+    '<div class="c-sub">' + svgIcon(c.category_id) + '<span>' + cat.label + (c.subcategory ? ' · ' + esc(c.subcategory) : '') + '</span></div>' +
+    '<div class="c-desc">' + esc(c.short_description) + (kp ? '<p class="kp"><b>À retenir.</b> ' + esc(kp) + '</p>' : '') + '</div></div>' +
+    '<div class="c-foot">' + stars(r) + '<span class="c-id">' + (c.demo ? 'DÉMO' : numLabel(c)) + '</span></div></div>';
+}
+
+/* ---------- Paquet : enveloppe blanc nacré, reflets bleu glacier, logo Atlas JPE au centre ---------- */
+function packSVG() {
+  var W = 200, H = 328, i, top = '', bot = '';
+  for (i = 0; i <= W; i += 5) { top += (i ? ' L' : 'M') + i + ' ' + ((i / 5) % 2 ? 0 : 4.5); }
+  var body = top + ' L' + W + ' ' + (H - 4.5);
+  for (i = W; i >= 0; i -= 5) { body += ' L' + i + ' ' + ((i / 5) % 2 ? H : H - 4.5); }
+  body += ' Z';
+  var PZ = 'M0 0H14a6 6 0 1 1 12 0H40V14a6 6 0 1 0 0 12V40H26a6 6 0 1 0-12 0H0V26a6 6 0 1 1 0-12z';
+  function piece(x, y, rot, sc, fill) {
+    return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + sc + ') translate(-20 -20)"><path d="' + PZ + '" fill="' + fill + '" opacity=".95"/><path d="' + PZ + '" fill="url(#wv)"/><path d="' + PZ + '" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/></g>';
+  }
+  var lines = '';
+  for (i = 8; i < W - 6; i += 5) lines += '<path d="M' + i + ' 6V' + 15 + 'M' + i + ' ' + (H - 15) + 'V' + (H - 6) + '" />';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Paquet de cinq cartes Atlas JPE">' +
+    '<defs>' +
+    '<clipPath id="pkc"><path d="' + body + '"/></clipPath>' +
+    '<linearGradient id="pkh" x1="0" x2="1"><stop offset="0" stop-color="#b9c7d4"/><stop offset=".08" stop-color="#e8eff5"/><stop offset=".22" stop-color="#ffffff"/><stop offset=".78" stop-color="#ffffff"/><stop offset=".92" stop-color="#e6edf4"/><stop offset="1" stop-color="#b5c4d2"/></linearGradient>' +
+    '<linearGradient id="pkv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bccc" stop-opacity=".75"/><stop offset=".07" stop-color="#d4e0ea" stop-opacity=".25"/><stop offset=".16" stop-color="#fff" stop-opacity="0"/><stop offset=".84" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#d4e0ea" stop-opacity=".25"/><stop offset="1" stop-color="#a9bccc" stop-opacity=".75"/></linearGradient>' +
+    '<radialGradient id="pkr" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#eaf6ff" stop-opacity=".35"/><stop offset="1" stop-color="#cfe6f7" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="pks" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+    '<pattern id="wv" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 7Q3.5 1 7 7T14 7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.2"/></pattern>' +
+    '</defs>' +
+    '<path d="' + body + '" fill="url(#pkh)"/>' +
+    '<g clip-path="url(#pkc)">' +
+      '<rect width="' + W + '" height="' + H + '" fill="url(#pkr)"/>' +
+      piece(34, 44, -24, 1.55, '#9CB8FF') + piece(168, 66, 26, 1.45, '#86E3F0') + piece(24, 138, -40, 1.35, '#BCD6FF') +
+      piece(36, 262, 16, 1.5, '#78B2F2') + piece(172, 200, -26, 1.45, '#A4E8F2') + piece(168, 296, 14, 1.3, '#8AA4EC') +
+      '<rect width="' + W + '" height="' + H + '" fill="url(#pkv)"/>' +
+      '<g stroke="#7f95a8" stroke-opacity=".22" stroke-width="1">' + lines + '</g>' +
+      '<path d="M-20 70L70 -20L120 -20L-20 120Z" fill="url(#pks)" opacity=".55"/>' +
+      '<rect x="0" y="0" width="14" height="' + H + '" fill="#9fb2c3" opacity=".12"/><rect x="' + (W - 14) + '" y="0" width="14" height="' + H + '" fill="#9fb2c3" opacity=".14"/>' +
+    '</g>' +
+    /* logo existant (nom + boussole), recoloré pour rester lisible sur fond blanc */
+    '<g text-anchor="middle" font-family="Outfit,Inter,system-ui,sans-serif" transform="translate(100 160) scale(1.2) translate(-100 -158)">' +
+      '<ellipse cx="100" cy="158" rx="60" ry="70" fill="url(#pkr)"/>' +
+      '<text x="100" y="124" font-size="25" font-weight="700" fill="#0d1417" letter-spacing="3.2">ATLAS</text>' +
+      '<text x="100" y="145" font-size="15" font-weight="700" fill="#1B6FA8" letter-spacing="8.5">JPE</text>' +
+      '<circle cx="100" cy="188" r="30" fill="none" stroke="#0d1417" stroke-width="1.8" opacity=".78"/>' +
+      '<circle cx="100" cy="188" r="23.5" fill="none" stroke="#0d1417" stroke-width="1" opacity=".38"/>' +
+      '<path d="M100 160l6.3 21.7 21.7 6.3-21.7 6.3-6.3 21.7-6.3-21.7-21.7-6.3 21.7-6.3z" fill="#0d1417"/>' +
+    '</g></svg>';
+}
+
+/* ============================================================
+   ÉCRANS
+   ============================================================ */
+var tab = 'paquets';
+var filters = { rar:null, q:'', sort:'', page:1 };
+var collLoading = false;
+var opening = false;
+
+function render() {
+  if (opening) return;
+  sync();
+  document.querySelectorAll('nav.tabs button').forEach(function (b) {
+    if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  var v = $('view');
+  if (tab === 'paquets') v.innerHTML = viewHome();
+  else if (tab === 'collection') v.innerHTML = viewCollection();
+  else if (tab === 'rencontres') v.innerHTML = viewRencontres();
+  else if (tab === 'profil') v.innerHTML = viewProfil();
+  else v.innerHTML = viewInfos();
+  if (tab === 'collection') { var s = $('q'); if (s) s.addEventListener('input', onSearch); }
+}
+
+function viewHome() {
+  var n = state.available, cap = CONFIG.STOCK_CAP_BOOSTERS;
+  var pend = pendingOps();
+  return '<div class="wrap"><section class="home" id="home">' +
+    '<h1>Ouvrir un paquet</h1>' +
+    '<p class="sub">Découvrez ' + CONFIG.CARDS_PER_BOOSTER + ' nouvelles cartes Atlas</p>' +
+    '<button class="link" data-action="how">Comment ça marche ?</button>' +
+    '<div class="pk' + (n < 1 ? ' empty' : '') + '" id="pk">' + packSVG() + '</div>' +
+    '<button class="open' + (n < 1 ? ' off' : '') + '" id="openBtn" data-action="open"' + (n < 1 ? ' disabled' : '') + '>Ouvrir</button>' +
+    '<div class="panel" role="status"><div class="cnt"><b>' + n + '</b> / ' + cap + '</div><div class="lbl">paquets disponibles</div>' +
+    '<div class="nxt">Prochains paquets à <b>' + nextSlotLabel() + '</b></div></div>' +
+    (n >= cap ? '<p class="warnline">Ton stock est plein : ouvre un paquet pour ne pas perdre les prochains.</p>' : '') +
+    (pend.length ? '<button class="pending" data-action="resume">Un paquet t’attend : révéler mes cartes</button>' : '') +
+    '</section></div>';
+}
+
+function pageSize() { return window.innerWidth < 600 ? 24 : 48; }
+function owned() { return CATALOG.filter(function (c) { return state.collection[c.id]; }); }
+// Seules les cartes réellement possédées sont affichées (aucun emplacement vide).
+function filtered() {
+  var q = filters.q.trim().toLowerCase();
+  var list = owned().filter(function (c) {
+    if (filters.rar && c.rarity_id !== filters.rar) return false;
+    if (q) {
+      var hay = (c.name + ' ' + CATS[c.category_id].label + ' ' + (c.subcategory || '')).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  if (filters.sort === 'desc') list.sort(function (a, b) { return b.rarity_id - a.rarity_id || a.display_number - b.display_number; });
+  else if (filters.sort === 'asc') list.sort(function (a, b) { return a.rarity_id - b.rarity_id || a.display_number - b.display_number; });
+  return list;
+}
+function viewCollection() {
+  return '<div class="wrap full coll"><div class="ch"><h1>Collection</h1>' +
+    '<button class="sel" aria-disabled="true" data-action="sel-info" title="Non disponible : ce jeu n’a ni échange ni vente de cartes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8"/><path d="M8.5 11.5l3 3L20 6"/></svg>Sélectionner</button></div>' +
+    '<div class="crow"><input class="search" id="q" type="search" placeholder="Rechercher par titre ou catégorie..." aria-label="Rechercher par titre ou catégorie" value="' + esc(filters.q) + '">' +
+    '<select class="dd" id="tagSel" aria-label="Étiquettes"><option>Toutes les étiquettes</option></select>' +
+    '<select class="dd" id="sortSel" aria-label="Trier par rareté"><option value=""' + (filters.sort === '' ? ' selected' : '') + '>Rareté</option>' +
+    '<option value="desc"' + (filters.sort === 'desc' ? ' selected' : '') + '>Du plus rare au moins rare</option>' +
+    '<option value="asc"' + (filters.sort === 'asc' ? ' selected' : '') + '>Du moins rare au plus rare</option></select></div>' +
+    '<div id="cDyn">' + collBody() + '</div></div>';
+}
+function rarRow() {
+  var map = [[6, 'L'], [5, 'UR'], [4, 'SR'], [3, 'R'], [2, 'PC'], [1, 'C']];
+  return '<div class="rrow" role="group" aria-label="Filtrer par rareté">' + map.map(function (p) {
+    return '<button class="rl" data-rar="' + p[0] + '" aria-pressed="' + (filters.rar === p[0]) + '" aria-label="' + RAR[p[0]].label + '">' + p[1] + '</button>';
+  }).join('') + (filters.rar ? '<button class="rreset" data-action="reset-rar">× Réinitialiser rareté</button>' : '') + '</div>';
+}
+function collBody() {
+  var list = filtered(), size = pageSize(), pages = Math.max(1, Math.ceil(list.length / size));
+  if (filters.page > pages) filters.page = pages; if (filters.page < 1) filters.page = 1;
+  var slice = list.slice((filters.page - 1) * size, filters.page * size);
+  var pager = '<div class="pager"><button class="pbtn" data-page="prev"' + (filters.page <= 1 || collLoading ? ' disabled' : '') + '>← Précédent</button>' +
+    '<span class="pg' + (collLoading ? ' loading' : '') + '" role="status">' + (collLoading ? '<i class="spin"></i>Chargement…' : 'Page ' + filters.page + ' / ' + pages) + '</span>' +
+    '<button class="pbtn" data-page="next"' + (filters.page >= pages || collLoading ? ' disabled' : '') + '>Suivant →</button></div>';
+  var grid;
+  if (!owned().length) {
+    grid = '<div class="empty"><p>Ta collection est vide pour l’instant.</p><p>Ouvre un paquet pour découvrir tes premières cartes.</p><button class="btn" data-tab="paquets">Ouvrir un paquet</button></div>';
+  } else if (!list.length) {
+    grid = '<div class="empty"><p>Aucune carte ne correspond à ces filtres.</p><button class="btn" data-action="reset-filters">Réinitialiser les filtres</button></div>';
+  } else {
+    grid = '<div class="cgrid" id="cgrid">' + slice.map(function (c) {
+      var own = state.collection[c.id];
+      return '<div class="cell"><button class="card-btn open-card" data-card="' + c.id + '" aria-label="Ouvrir la fiche : ' + esc(c.name) + '">' + cardFace(c, { coll:true, qty:own.q }) + '</button></div>';
+    }).join('') + '</div>';
+  }
+  return rarRow() + (owned().length ? pager : '') + grid;
+}
+// Mise à jour de la grille : l’état « chargement » couvre le calcul réel (invisible avec des données locales,
+// prêt à être relié à la récupération serveur) ; aucun délai artificiel n’est ajouté.
+function refreshCollection() {
+  var host = $('cDyn'); if (!host) return;
+  clearTilt();
+  collLoading = true; host.innerHTML = collBody(); host.classList.add('loading');
+  requestAnimationFrame(function () {
+    collLoading = false; host.classList.remove('loading');
+    host.innerHTML = collBody();
+    var g = $('cgrid'); if (g && motion() === 'full') g.classList.add('swap');
+  });
+}
+function onSearch(e) { filters.q = e.target.value; filters.page = 1; refreshCollection(); }
+
+/* ---------- Effet 3D au survol : souris uniquement, jamais au toucher ---------- */
+var finePointer = window.matchMedia ? matchMedia('(hover: hover) and (pointer: fine)') : { matches:false };
+var tiltEl = null, tiltRaf = 0, tiltEvt = null;
+function clearTilt() { if (tiltEl) { tiltEl.classList.remove('tilt'); tiltEl.style.removeProperty('--rx'); tiltEl.style.removeProperty('--ry'); tiltEl = null; } }
+document.addEventListener('pointermove', function (e) {
+  if (e.pointerType !== 'mouse' || !finePointer.matches || motion() !== 'full') return;
+  var btn = e.target.closest ? e.target.closest('.card-btn') : null;
+  if (btn !== tiltEl) clearTilt();
+  if (!btn) return;
+  tiltEl = btn; tiltEvt = e;
+  if (!tiltRaf) tiltRaf = requestAnimationFrame(function () {
+    tiltRaf = 0; if (!tiltEl) return;
+    var b = tiltEl.getBoundingClientRect(), x = (tiltEvt.clientX - b.left) / b.width - .5, y = (tiltEvt.clientY - b.top) / b.height - .5;
+    tiltEl.classList.add('tilt');
+    tiltEl.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+    tiltEl.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+  });
+}, { passive:true });
+document.documentElement.addEventListener('pointerleave', clearTilt);
+window.addEventListener('blur', clearTilt);
+
+function viewRencontres() {
+  return '<div class="wrap page"><h1>Rencontres JPE</h1>' +
+    '<p class="lead">Les personnes présentes à la JPE. Cette série est la même pour tous les participants et n’est pas tirée au hasard.</p>' +
+    '<div class="box"><h2>Aucune rencontre publiée pour l’instant</h2>' +
+    '<p>Les cartes apparaîtront ici lorsque les personnes concernées auront validé leur fiche (nom, fonction, photographie et texte). Aucun nom n’est affiché avant leur accord écrit.</p></div>' +
+    '<div class="box"><h2>Format prévu</h2><p style="color:var(--muted)">Exemple vide : un badge de rencontre, sans étoiles ni rareté.</p>' +
+    '<div class="badge-ex" aria-label="Exemple vide de badge de rencontre"><div class="band">RENCONTRE · JPE</div><div class="ph"></div>' +
+    '<div class="t">Prénom Nom</div><div class="t">Fonction</div><div class="t">Organisme</div></div></div></div>';
+}
+
+/* ============================================================
+   PROFIL
+   ============================================================ */
+var THEMES = [
+  { id:'emeraude', label:'Émeraude', c:'#34d399' }, { id:'ocean', label:'Océan', c:'#38bdf8' }, { id:'violet', label:'Violet', c:'#a78bfa' },
+  { id:'rose', label:'Rose', c:'#f472b6' }, { id:'ambre', label:'Ambre', c:'#fbbf24' }, { id:'glacier', label:'Glacier', c:'#e5e7eb' },
+  { id:'orange', label:'Orange', c:'#fb923c' }, { id:'turquoise', label:'Turquoise', c:'#2dd4bf' }, { id:'indigo', label:'Indigo', c:'#818cf8' },
+  { id:'fuchsia', label:'Fuchsia', c:'#e879f9' }
+];
+function themeOf(id) { return THEMES.filter(function (t) { return t.id === id; })[0] || THEMES[0]; }
+function defaultProfile() { return { group:'', bio:'', theme:'emeraude', banner:null, vitrine:{ name:'Vitrine 1', ids:[] } }; }
+function initials(n) { var s = String(n || '?').replace(/[^\p{L}\p{N}]/gu, ''); return (s.slice(0, 2) || '?').toUpperCase(); }
+var pfEdit = false, pfDraft = null, pfErr = '';
+var ICO = {
+  pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l1.6 4.4L15 10l-4.4 1.6L9 16l-1.6-4.4L3 10l4.4-1.6zM17 13l.9 2.1L20 16l-2.1.9L17 19l-.9-2.1L14 16l2.1-.9z"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8M10 18h4"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>'
+};
+function sinceLabel() {
+  return new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', month:'short', year:'numeric' }).format(new Date(state.slot0Start));
+}
+function vitrineCards() {
+  return (state.profile.vitrine.ids || []).filter(function (id) { return state.collection[id] && BY_ID[id]; }).map(function (id) { return BY_ID[id]; });
+}
+function viewProfil() {
+  var P = state.profile, D = pfEdit ? pfDraft : null;
+  var th = themeOf(D ? D.theme : P.theme), banner = D ? D.banner : P.banner;
+  var name = D ? D.pseudonym : state.pseudonym, got = owned().length;
+  var stats = got + (got > 1 ? ' cartes découvertes' : ' carte découverte') + ' · Depuis ' + sinceLabel();
+  var head, body;
+  if (pfEdit) {
+    head = '<div class="pf-tools"><button class="pf-btn" data-action="pf-banner">' + ICO.image + (banner ? 'Changer la bannière' : 'Ajouter une bannière') + '</button>' +
+      (banner ? '<button class="pf-btn" data-action="pf-banner-off">Retirer</button>' : '') +
+      '<button class="pf-btn" data-action="pf-cancel">Annuler</button><button class="pf-btn go" data-action="pf-save">' + ICO.check + 'Terminer</button>' +
+      '<input type="file" id="bannerFile" accept="image/*" hidden></div>';
+    var sw = THEMES.map(function (t) {
+      return '<button class="sw" data-theme="' + t.id + '" aria-pressed="' + (t.id === D.theme) + '" aria-label="Thème ' + t.label + '"><i style="background:' + t.c + '"></i></button>';
+    }).join('');
+    body = '<div class="pf-av" id="pfAv">' + esc(initials(name)) + '</div>' +
+      '<div class="pf-edit">' +
+      '<label>Pseudonyme<input id="pfName" maxlength="20" autocomplete="off" value="' + esc(D.pseudonym) + '"></label>' +
+      '<label>Groupe / Classe (facultatif)<input id="pfGroup" maxlength="60" autocomplete="off" placeholder="Ex. Master 1 Urbanisme" value="' + esc(D.group) + '"></label>' +
+      '<label>Bio<textarea id="pfBio" maxlength="300" placeholder="Écris ta bio : ce que tu collectionnes, ce que tu recherches...">' + esc(D.bio) + '</textarea></label>' +
+      '<span class="cnt" id="pfCnt">' + D.bio.length + ' / 300</span>' +
+      '<div class="pf-theme"><div class="th"><span>Thème</span><b id="pfThName">' + th.label + '</b></div><div class="sw-row">' + sw + '</div></div>' +
+      '<div class="pf-err" id="pfErr" role="alert">' + esc(pfErr) + '</div></div>';
+  } else {
+    head = '<div class="pf-tools"><button class="pf-btn" data-action="pf-edit">' + ICO.pencil + 'Personnaliser</button></div>';
+    body = '<div class="pf-av">' + esc(initials(name)) + '</div>' +
+      '<h2 class="pf-name">' + esc(name || '') + '</h2>' +
+      (P.group ? '<p class="pf-group">Groupe : ' + esc(P.group) + '</p>' : '') +
+      '<p class="pf-stats">' + stats + '</p>' +
+      (P.bio ? '<p class="pf-bio">' + esc(P.bio) + '</p>' : '<div class="pf-prompt">' + ICO.spark + '<span>Ajoute une bannière, une bio et ton groupe pour personnaliser ton profil.</span></div>');
+  }
+  var vc = vitrineCards();
+  var cards = vc.length ? vc.map(function (c) {
+    return '<button class="card-btn open-card" data-card="' + c.id + '" data-from="vit" aria-label="Ouvrir la fiche : ' + esc(c.name) + '">' + cardFace(c, { coll:true, qty:state.collection[c.id].q }) + '</button>';
+  }).join('') : '<div class="vit-empty"><p>Ta vitrine est vide pour l’instant.</p>' + (owned().length ? '<p>Choisis jusqu’à 5 cartes de ta collection à mettre en avant.</p><button class="pf-btn" data-action="vit-open">' + ICO.pencil + 'Choisir des cartes</button>' : '<p>Ouvre un paquet pour découvrir des cartes à mettre en avant.</p>') + '</div>';
+  return '<div class="pf" id="pf" style="--tc:' + th.c + '"><h1>Mon Profil</h1>' +
+    '<section class="pf-ban" aria-label="Profil">' + (banner ? '<div class="bn" id="pfBn" style=\'background-image:url("' + banner + '")\'></div>' : '<div id="pfBn"></div>') + head + body + '</section>' +
+    '<section class="pf-vit" aria-label="Vitrine"><h2>' + ICO.trophy + 'Vitrine</h2>' +
+    '<div class="vit-sub"><span>' + esc(P.vitrine.name) + '</span><button data-action="vit-open" aria-label="Modifier la vitrine">' + ICO.pencil + '</button></div>' +
+    '<div class="vit-cards">' + cards + '</div></section>' +
+    '<button class="pf-coll" data-tab="collection">' + ICO.book + 'Ma Collection</button></div>';
+}
+function pfStart() { pfEdit = true; pfErr = ''; pfDraft = { pseudonym:state.pseudonym || '', group:state.profile.group, bio:state.profile.bio, theme:state.profile.theme, banner:state.profile.banner }; render(); var i = $('pfGroup'); if (i) i.focus(); }
+function pfSave() {
+  var n = $('pfName').value.trim();
+  if (!/^[\p{L}\p{N} _’'.-]{3,20}$/u.test(n)) { pfErr = 'Pseudonyme : entre 3 et 20 caractères (lettres, chiffres, espace, tiret).'; $('pfErr').textContent = pfErr; return; }
+  state.pseudonym = n;
+  state.profile.group = $('pfGroup').value.trim().slice(0, 60);
+  state.profile.bio = $('pfBio').value.slice(0, 300);
+  state.profile.theme = pfDraft.theme;
+  state.profile.banner = pfDraft.banner;
+  save(); pfEdit = false; pfDraft = null; pfErr = ''; render(); say('Profil enregistré.');
+}
+function pfCancel() { pfEdit = false; pfDraft = null; pfErr = ''; render(); }
+// Bannière : l’image est réduite (1600 × 400 au plus) et conservée sur l’appareil
+function pfBannerFile(file) {
+  if (!file || !/^image\//.test(file.type)) { $('pfErr').textContent = 'Choisis un fichier image.'; return; }
+  var fr = new FileReader();
+  fr.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var W = 1600, H = 400, c = document.createElement('canvas'); c.width = W; c.height = H;
+      var ctx2 = c.getContext('2d'), sc = Math.max(W / img.width, H / img.height), w = img.width * sc, h = img.height * sc;
+      ctx2.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+      pfDraft.banner = c.toDataURL('image/jpeg', .82); pfSync();
+    };
+    img.onerror = function () { $('pfErr').textContent = 'Image illisible.'; };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+function pfSync() { pfDraft.pseudonym = $('pfName').value; pfDraft.group = $('pfGroup').value; pfDraft.bio = $('pfBio').value; render(); }
+
+/* ---------- Vitrine : choix des cartes à mettre en avant ---------- */
+var vitDraft = null, VIT_MAX = 5;
+function vitOpen() {
+  var v = state.profile.vitrine;
+  vitDraft = { name:v.name, ids:v.ids.filter(function (id) { return state.collection[id]; }) };
+  var own = owned();
+  var grid = own.length ? '<div class="pick-grid">' + own.map(function (c) {
+    return '<button class="pick" data-pick="' + c.id + '" aria-pressed="false" aria-label="' + esc(c.name) + '">' + cardFace(c, { coll:true, qty:state.collection[c.id].q }) + '<span class="chk">✓</span></button>';
+  }).join('') + '</div>' : '<p class="empty" style="padding:24px 0">Tu n’as encore aucune carte à mettre en vitrine.</p>';
+  showModal('<h2>Ma vitrine</h2><label style="display:block;font-size:13.5px;color:#cfd4d1;font-weight:600">Nom de la vitrine<input id="vitName" maxlength="30" autocomplete="off" value="' + esc(vitDraft.name) + '"></label>' +
+    '<p id="vitCnt" style="margin:10px 0 0;color:var(--soft)"></p>' + grid +
+    '<div class="mbtns"><button class="btn sec" data-action="vit-cancel">Annuler</button><button class="btn" data-action="vit-save">Enregistrer</button></div>', true);
+  vitRefresh();
+}
+function vitRefresh() {
+  var full = vitDraft.ids.length >= VIT_MAX;
+  document.querySelectorAll('.pick').forEach(function (b) {
+    var on = vitDraft.ids.indexOf(b.dataset.pick) >= 0;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.disabled = full && !on;
+  });
+  var c = $('vitCnt'); if (c) c.textContent = vitDraft.ids.length + ' / ' + VIT_MAX + ' cartes choisies';
+}
+function vitToggle(id) {
+  var i = vitDraft.ids.indexOf(id);
+  if (i >= 0) vitDraft.ids.splice(i, 1); else if (vitDraft.ids.length < VIT_MAX) vitDraft.ids.push(id);
+  vitRefresh();
+}
+function vitSave() {
+  var n = ($('vitName').value || '').trim().slice(0, 30) || 'Vitrine 1';
+  state.profile.vitrine = { name:n, ids:vitDraft.ids.slice() };
+  save(); vitDraft = null; hideModal(); render(); say('Vitrine enregistrée.');
+}
+
+/* ============================================================
+   INFOS : pourcentage de cartes découvertes + réinitialisation de la démo
+   ============================================================ */
+// Dénominateur : cartes réellement jouables du catalogue (hors cartes de démonstration). Numérateur : cartes DIFFÉRENTES découvertes.
+function realCatalog() { return CATALOG.filter(function (c) { return c.is_drawable && !c.demo; }); }
+function progressPct() {
+  var cat = realCatalog(); if (!cat.length) return 0;
+  var got = cat.filter(function (c) { return state.collection[c.id]; }).length;
+  return got === cat.length ? 100 : Math.floor(got / cat.length * 100);
+}
+function viewInfos() {
+  var p = progressPct();
+  return '<div class="wrap page infos"><h1>Infos</h1>' +
+    '<div class="pct" role="progressbar" aria-label="Cartes découvertes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '"><div class="num">' + p + '<span>%</span></div>' +
+    '<div class="lbl">des cartes découvertes</div><div class="bar"><i style="width:' + p + '%"></i></div></div>' +
+    '<button class="warn-btn" data-action="reset">Réinitialiser ma démo</button></div>';
+}
+function resetModal() {
+  showModal('<h2>Réinitialiser ma démo ?</h2><p>Tes paquets et ta collection de démonstration seront effacés sur cet appareil. Ton profil est conservé.</p>' +
+    '<div class="mbtns" style="margin-top:16px"><button class="btn sec" data-action="close-modal">Annuler</button><button class="btn" style="background:#ff8a6b;color:#2a0f08" data-action="reset-ok">Réinitialiser</button></div>');
+}
+
+/* ============================================================
+   FEUILLE DE DÉTAIL
+   ============================================================ */
+var sheetList = [], sheetIdx = 0;
+function openSheet(id, list) {
+  sheetList = list || filtered().filter(function (c) { return state.collection[c.id]; });
+  sheetIdx = Math.max(0, sheetList.findIndex(function (c) { return c.id === id; }));
+  drawSheet(); $('sheet').classList.add('on');
+  var cl = $('sheet').querySelector('.sheet-close'); if (cl) cl.focus();
+}
+function closeSheet() { $('sheet').classList.remove('on'); }
+function drawSheet() {
+  var c = sheetList[sheetIdx], own = state.collection[c.id], r = c.rarity_id, cat = CATS[c.category_id];
+  var src = (c.sources || []).map(function (s) {
+    var t = s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a>' : esc(s.title);
+    return '<li>' + t + (s.consulted ? '' : ' <span class="small">(citée, non consultée)</span>') + '</li>';
+  }).join('');
+  $('sheet').innerHTML = '<div class="sheet-in">' +
+    '<div class="sheet-head"><button class="sheet-close" data-action="close" aria-label="Fermer la fiche">✕</button>' +
+    (sheetIdx > 0 ? '<button class="sheet-nav prev" data-action="prev" aria-label="Carte précédente">‹</button>' : '') +
+    (sheetIdx < sheetList.length - 1 ? '<button class="sheet-nav next" data-action="next" aria-label="Carte suivante">›</button>' : '') +
+    '<div class="big-card" id="bigCard">' + cardFace(c, { live:true, qty:own.q }) + '</div></div>' +
+    '<div class="info"><h2>' + esc(c.name) + '</h2>' +
+    '<div class="meta"><span class="pill">' + cat.label + '</span><span class="pill">' + RAR[r].label + ' · ' + r + ' / 6</span>' + (own.q > 1 ? '<span class="pill">×' + own.q + ' exemplaires</span>' : '') + '</div>' +
+    (c.provisional ? '<div class="note">Fiche provisoire : les informations sont en cours de vérification (statut « à vérifier »). Elle ne sera publiée qu’après validation.</div>' : '') +
+    (c.demo ? '<div class="note note-demo">Carte de démonstration : elle ne contient aucune information réelle.</div>' : '') +
+    '<h3>L’essentiel</h3><p>' + esc(c.short_description) + '</p>' +
+    '<h3>En détail</h3><p id="longTxt" class="clamp">' + esc(c.long_description) + '</p>' +
+    '<button class="more" data-action="more" id="moreBtn">Lire la suite</button>' +
+    '<div class="keybox"><b>À retenir</b><br>' + esc((c.key_points && c.key_points[0]) || '') + '</div>' +
+    (src ? '<h3>Pour aller plus loin</h3><ul>' + src + '</ul>' : '') +
+    '<h3>Crédit de l’image</h3><p class="small">Aucune image enregistrée pour l’instant (droits à confirmer) : emblème du jeu utilisé.</p>' +
+    '<p class="small" style="margin-top:12px">Obtenue pour la première fois le ' + fmtWhen(own.first) + '.</p></div></div>';
+  var big = $('bigCard').querySelector('.card');
+  if (r >= 3 && motion() === 'full') {
+    big.addEventListener('pointermove', function (e) {
+      var b = big.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+      big.style.transform = 'perspective(700px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg)';
+    });
+    ['pointerleave', 'pointerup', 'pointercancel'].forEach(function (ev) { big.addEventListener(ev, function () { big.style.transform = ''; }); });
+  }
+  var lt = $('longTxt'), mb = $('moreBtn');
+  if (lt.scrollHeight <= lt.clientHeight + 2) mb.style.display = 'none';
+}
+
+/* ============================================================
+   OUVERTURE : transition puis carrousel de cinq cartes (reproduit la vidéo de référence)
+   ============================================================ */
+var rv = null; // état du carrousel
+function showStage() { var s = $('stage'); s.classList.remove('fadeout'); s.classList.add('on'); }
+function hideStage() { $('stage').classList.remove('on', 'fadeout'); }
+
+async function startOpening() {
+  if (opening) return;
+  var op = openBooster();                    // tirage et enregistrement AVANT toute animation
+  if (!op) { render(); return; }
+  opening = true;
+  var btn = $('openBtn'), home = $('home');
+  if (btn) { btn.textContent = 'Ouverture…'; btn.disabled = true; btn.classList.add('loading'); }
+  if (home) home.classList.add('dim');
+  await wait(dur(520));
+  if (home) home.classList.add('gone');
+  await wait(dur(520));
+  await playReveal(op);
+}
+async function resumeOpening(op) {
+  if (opening) return;
+  opening = true;
+  await playReveal(op);
+}
+
+async function playReveal(op) {
+  rv = { op:op, idx:0, max:0, seen:{ 0:true }, busy:false, n:op.cards.length };
+  showStage();
+  $('rvCard').innerHTML = '<div class="rv-ph"></div>';
+  drawControls();
+  await wait(dur(300));
+  await showCard(0, 0);
+}
+
+function remainingLabel() {
+  var left = rv.n - 1 - rv.idx;
+  return left === 1 ? 'Encore 1 carte' : 'Encore ' + left + ' cartes';
+}
+function drawControls() {
+  $('rvCount').innerHTML = 'Carte <b>' + (rv.idx + 1) + '</b> / ' + rv.n;
+  $('prevBtn').disabled = rv.idx === 0;
+  $('nextBtn').disabled = rv.idx >= rv.n - 1;
+  var dots = '';
+  for (var i = 0; i < rv.n; i++) dots += '<button class="dot' + (i === rv.idx ? ' cur' : (rv.seen[i] ? ' seen' : '')) + '" data-dot="' + i + '" aria-label="Carte ' + (i + 1) + ' sur ' + rv.n + '"' + (i === rv.idx ? ' aria-current="true"' : '') + '><i></i></button>';
+  $('dots').innerHTML = dots;
+  var mb = $('mainBtn'), finished = rv.max >= rv.n - 1;
+  mb.textContent = finished ? 'Continuer' : remainingLabel();
+  mb.classList.toggle('go', finished);
+}
+async function showCard(i, dir) {
+  var host = $('rvCard');
+  var c = BY_ID[rv.op.cards[i].id], cd = rv.op.cards[i], q = state.collection[c.id].q;
+  var old = host.firstElementChild;
+  if (old && old.classList.contains('rv-face') && motion() !== 'none' && dir !== 0) {
+    old.style.setProperty('--dx', (dir * 36) + 'px'); old.style.setProperty('--ry', (dir * 14) + 'deg');
+    old.classList.add('out'); await wait(dur(200));
+  }
+  rv.idx = i; rv.max = Math.max(rv.max, i); rv.seen[i] = true;
+  var d = dir || 1;
+  host.innerHTML = '<div class="rv-face in" style="--dx:' + (d * 36) + 'px;--ry:' + (d * 14) + 'deg">' + cardFace(c, { qty:q, isNew:cd.isNew }) + '</div>';
+  drawControls();
+  say('Carte ' + (i + 1) + ' sur ' + rv.n + ' : ' + c.name + ', rareté ' + RAR[c.rarity_id].label + (cd.isNew ? ', nouvelle' : ', déjà possédée'));
+  if (c.rarity_id >= 3 && motion() !== 'none') {
+    await wait(dur(380));
+    var fc = host.querySelector('.card'); if (fc) fc.classList.add('play');
+  }
+}
+async function goTo(i, dir) {
+  if (!rv || rv.busy || i < 0 || i >= rv.n || i === rv.idx) return;
+  rv.busy = true;
+  try { await showCard(i, dir || (i > rv.idx ? 1 : -1)); } finally { rv.busy = false; }
+}
+async function finishReveal() {
+  if (!rv || rv.max < rv.n - 1) return;
+  var op = rv.op; op.revealed = true; save();
+  var s = $('stage');
+  if (motion() === 'none') { hideStage(); }
+  else { s.classList.add('fadeout'); await wait(dur(300)); hideStage(); }
+  rv = null; opening = false; tab = 'paquets'; render();
+  var h = $('home'); if (h && motion() !== 'none') h.classList.add('fadein');
+  say('Ouverture terminée. ' + state.available + ' paquets disponibles.');
+}
+
+/* ============================================================
+   FENÊTRES
+   ============================================================ */
+function showModal(html, wide) { var m = $('modal'); m.innerHTML = '<div class="modal-in' + (wide ? ' wide' : '') + '">' + html + '</div>'; m.classList.add('on'); var f = m.querySelector('input,button'); if (f) f.focus(); }
+function hideModal() { $('modal').classList.remove('on'); }
+function askPseudonym() {
+  showModal('<h2>Choisis ton pseudonyme</h2><p>Il sert seulement à personnaliser ton espace. Aucune autre information n’est demandée.</p>' +
+    '<input id="pseudo" maxlength="20" autocomplete="off" aria-label="Pseudonyme" placeholder="Entre 3 et 20 caractères"><div class="err" id="pseudoErr" role="alert"></div>' +
+    '<button class="btn" data-action="pseudo-ok">Commencer</button>');
+  $('pseudo').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitPseudo(); });
+}
+function submitPseudo() {
+  var v = $('pseudo').value.trim();
+  if (!/^[\p{L}\p{N} _’'.-]{3,20}$/u.test(v)) { $('pseudoErr').textContent = 'Entre 3 et 20 caractères : lettres, chiffres, espace, tiret.'; return; }
+  state.pseudonym = v; save(); hideModal(); render();
+}
+function howModal() {
+  showModal('<h2>Comment ça marche ?</h2><ol style="padding-left:20px;margin:0 0 12px"><li>Tu reçois ' + CONFIG.BOOSTERS_PER_SLOT + ' paquets à chaque créneau horaire.</li><li>Touche « Ouvrir » : ' + CONFIG.CARDS_PER_BOOSTER + ' cartes différentes sont révélées.</li><li>Elles s’ajoutent à ta collection.</li><li>Ton stock est limité à ' + CONFIG.STOCK_CAP_BOOSTERS + ' paquets (' + CONFIG.STOCK_CAP_CARDS + ' cartes).</li></ol><button class="btn" data-action="close-modal">Compris</button>');
+}
+
+/* ============================================================
+   ÉVÉNEMENTS
+   ============================================================ */
+var resetTimer = null;
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-action],[data-tab],[data-card],[data-motion],[data-dot],[data-rar],[data-page],[data-theme],[data-pick],#prevBtn,#nextBtn,#mainBtn');
+  if (!t) return;
+  if (t.id === 'prevBtn') { goTo(rv.idx - 1, -1); return; }
+  if (t.id === 'nextBtn') { goTo(rv.idx + 1, 1); return; }
+  if (t.id === 'mainBtn') { if (rv.max >= rv.n - 1) finishReveal(); else goTo(rv.idx + 1, 1); return; }
+  if (t.dataset.dot !== undefined) { goTo(parseInt(t.dataset.dot, 10)); return; }
+  if (t.dataset.tab) { if (opening) return; if (pfEdit) { pfEdit = false; pfDraft = null; pfErr = ''; } tab = t.dataset.tab; render(); $('view').scrollTop = 0; return; }
+  if (t.dataset.rar) { var n = parseInt(t.dataset.rar, 10); filters.rar = filters.rar === n ? null : n; filters.page = 1; refreshCollection(); return; }
+  if (t.dataset.page) { filters.page += t.dataset.page === 'next' ? 1 : -1; refreshCollection(); var vv = $('view'); if (vv) vv.scrollTop = 0; return; }
+  if (t.dataset.theme) { if (pfDraft) { pfDraft.theme = t.dataset.theme; var th = themeOf(pfDraft.theme); $('pf').style.setProperty('--tc', th.c); $('pfThName').textContent = th.label; document.querySelectorAll('.sw').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.theme === pfDraft.theme)); }); } return; }
+  if (t.dataset.pick) { vitToggle(t.dataset.pick); return; }
+  if (t.dataset.card) { openSheet(t.dataset.card, t.dataset.from === 'vit' ? vitrineCards() : null); return; }
+  if (t.dataset.motion) { state.settings.motion = t.dataset.motion === 'auto' ? null : t.dataset.motion; save(); applyMotion(); render(); return; }
+  switch (t.dataset.action) {
+    case 'reset-rar': filters.rar = null; filters.page = 1; refreshCollection(); break;
+    case 'reset-filters': filters.rar = null; filters.q = ''; filters.sort = ''; filters.page = 1; render(); break;
+    case 'sel-info': say('Cette fonction n’est pas disponible : le jeu n’a ni échange ni vente de cartes.'); break;
+    case 'how': howModal(); break;
+    case 'close-modal': hideModal(); break;
+    case 'pseudo-ok': submitPseudo(); break;
+    case 'open': startOpening(); break;
+    case 'resume': { var pd = pendingOps(); if (pd.length) resumeOpening(pd[0]); break; }
+    case 'close': closeSheet(); break;
+    case 'prev': if (sheetIdx > 0) { sheetIdx--; drawSheet(); } break;
+    case 'next': if (sheetIdx < sheetList.length - 1) { sheetIdx++; drawSheet(); } break;
+    case 'more': { var lt = $('longTxt'); var op = lt.classList.toggle('clamp'); t.textContent = op ? 'Lire la suite' : 'Réduire'; break; }
+    case 'pf-edit': pfStart(); break;
+    case 'pf-cancel': pfCancel(); break;
+    case 'pf-save': pfSave(); break;
+    case 'pf-banner': { var bf = $('bannerFile'); if (bf) bf.click(); break; }
+    case 'pf-banner-off': pfDraft.banner = null; pfSync(); break;
+    case 'vit-open': vitOpen(); break;
+    case 'vit-cancel': vitDraft = null; hideModal(); break;
+    case 'vit-save': vitSave(); break;
+    case 'reset': resetModal(); break;
+    case 'reset-ok': { var ps = state.pseudonym, pr = state.profile; state = freshState(); state.pseudonym = ps; state.profile = pr; save(); hideModal(); render(); break; }
+  }
+});
+document.addEventListener('input', function (e) {
+  if (e.target && e.target.id === 'pfBio') { $('pfCnt').textContent = e.target.value.length + ' / 300'; }
+});
+document.addEventListener('change', function (e) {
+  if (e.target && e.target.id === 'bannerFile') { pfBannerFile(e.target.files && e.target.files[0]); return; }
+  if (e.target && e.target.id === 'sortSel') { filters.sort = e.target.value; filters.page = 1; refreshCollection(); }
+});
+document.addEventListener('keydown', function (e) {
+  if ($('stage').classList.contains('on') && rv) {
+    if (e.key === 'ArrowRight') { goTo(rv.idx + 1, 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { goTo(rv.idx - 1, -1); e.preventDefault(); }
+    return;
+  }
+  if (e.key !== 'Escape') return;
+  if ($('sheet').classList.contains('on')) closeSheet();
+  else if ($('modal').classList.contains('on') && state.pseudonym) hideModal();
+});
+$('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
+
+/* ============================================================
+   DÉMARRAGE
+   ============================================================ */
+state = loadState() || freshState();
+if (!state.settings) state.settings = { motion:null };
+if (!state.profile) state.profile = defaultProfile();
+applyMotion();
+sync(); save();
+render();
+if (!state.pseudonym) askPseudonym();
+window.__atlas = { progressPct:progressPct, drawBooster:drawBooster, DRAW:DRAW, CONFIG:CONFIG, CATALOG:CATALOG, getState:function () { return state; }, openBooster:openBooster, sync:sync };
+})();
+</script>
+</body>
+</html>
