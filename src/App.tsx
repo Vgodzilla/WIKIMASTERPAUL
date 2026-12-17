@@ -524,9 +524,9 @@ export default function App() {
               </li>
               <li>
                 Chaque paquet contient <b>{CONFIG.CARDS_PER_BOOSTER} cartes</b>{' '}
-                tirées selon leur rareté (la 5e carte est garantie Peu commune
-                ou plus ; les cartes <b>PRIME</b> tombent en moyenne 1 fois tous
-                les 25 paquets).
+                tirées aléatoirement parmi tout le catalogue (la 5e carte est
+                garantie Peu commune ou plus ; les cartes <b>PRIME</b> tombent
+                en moyenne 1 fois tous les 40 paquets).
               </li>
               <li>
                 Les doublons peuvent tomber au tirage, mais ne s’accumulent pas

@@ -1219,6 +1219,126 @@ const FAIT_RAW: Array<{
     subject: 'Jon',
     quote: 'Porte des chaussures Adidas.',
   },
+  {
+    id: 'F-074',
+    display_number: 99,
+    rarity_id: 1,
+    name: 'Fait sur Tidiane',
+    subject: 'Tidiane',
+    quote: 'Beau grand architecte, open to work.',
+  },
+  {
+    id: 'F-075',
+    display_number: 100,
+    rarity_id: 3,
+    name: 'Fait sur Jon',
+    subject: 'Jon',
+    quote: 'Se sont embrassés au restaurant à Anvers.',
+  },
+  {
+    id: 'F-076',
+    display_number: 101,
+    rarity_id: 2,
+    name: 'Fait sur Jon',
+    subject: 'Jon',
+    quote: 'A créé le MardinD.',
+  },
+  {
+    id: 'F-077',
+    display_number: 102,
+    rarity_id: 3,
+    name: 'Fait sur Robert',
+    subject: 'Robert',
+    quote: 'Homme de rose.',
+  },
+  {
+    id: 'F-078',
+    display_number: 103,
+    rarity_id: 2,
+    name: 'Fait sur Hippolyte',
+    subject: 'Hippolyte',
+    quote: 'A failli avoir une embrouille avec le copain de Shirine.',
+  },
+  {
+    id: 'F-079',
+    display_number: 104,
+    rarity_id: 3,
+    name: 'Fait sur Jon',
+    subject: 'Jon',
+    quote: 'Pas de danse légendaire.',
+  },
+  {
+    id: 'F-080',
+    display_number: 105,
+    rarity_id: 6,
+    name: 'Fait sur Marion',
+    subject: 'Marion',
+    quote: 'A refusé de signer une pétition pour le retour d’Edern.',
+  },
+  {
+    id: 'F-081',
+    display_number: 106,
+    rarity_id: 1,
+    name: 'Fait sur Eva Luna',
+    subject: 'Eva Luna',
+    quote: 'Accro aux boulettes végé du RU.',
+  },
+  {
+    id: 'F-082',
+    display_number: 107,
+    rarity_id: 1,
+    name: 'Fait sur Charles',
+    subject: 'Charles',
+    quote: 'Adore arriver en cours avec la gueule de bois.',
+  },
+  {
+    id: 'F-083',
+    display_number: 108,
+    rarity_id: 3,
+    name: 'Fait sur Élisa',
+    subject: 'Élisa',
+    quote: 'Veut gagner le prochain hackathon.',
+  },
+  {
+    id: 'F-084',
+    display_number: 109,
+    rarity_id: 1,
+    name: 'Fait sur Sarah',
+    subject: 'Sarah',
+    quote: 'A un coup dans le nez au bout d’une pinte de Kastel.',
+  },
+  {
+    id: 'F-085',
+    display_number: 110,
+    rarity_id: 3,
+    name: 'Fait sur Marion',
+    subject: 'Marion',
+    quote: 'Elle a un cochon qui s’appelle Lily-Rose.',
+  },
+  {
+    id: 'F-086',
+    display_number: 111,
+    rarity_id: 2,
+    name: 'Fait sur Jon',
+    subject: 'Jon',
+    quote: 'Adore danser sur la musique « C’est les coudes devant, les coudes tournés, li tournés ».',
+  },
+  {
+    id: 'F-087',
+    display_number: 112,
+    rarity_id: 3,
+    name: 'Fait sur Edern',
+    subject: 'Edern',
+    quote: 'A obtenu son M1 grâce à une pétition.',
+  },
+  {
+    id: 'F-088',
+    display_number: 113,
+    rarity_id: 3,
+    name: 'Fait sur Joanny',
+    subject: 'Joanny',
+    quote: 'A un sac plus grand que le nombre de victoires de Saint-Étienne face à Lyon.',
+  },
 ];
 
 const FAIT_CARDS: AtlasCard[] = FAIT_RAW.map((c) => ({
@@ -1261,13 +1381,13 @@ export const CONFIG = {
 
 /**
  * Probabilités réelles par niveau de rareté (somme = 1 000 000) :
- * - Cartes 1 à 4 (standard) : C 54,5%, PC 24%, R 12%, SR 5%, UR 3%, L 1%, PRIME 0,5%
- * - Carte 5 (garantie PC+)  : C 0%,    PC 50%, R 26%, SR 11%, UR 7%, L 4%, PRIME 2%
- * => Chance d'obtenir au moins une Ultra Légendaire (PRIME) par paquet : ~3,95% (~1/25 paquets)
+ * - Cartes 1 à 4 (standard) : C 54,7%, PC 24%, R 12%, SR 5%, UR 3%, L 1%, PRIME 0,3%
+ * - Carte 5 (garantie PC+)  : C 0%,    PC 50,7%, R 26%, SR 11%, UR 7%, L 4%, PRIME 1,3%
+ * => Chance d'obtenir au moins une Ultra Légendaire (PRIME) par paquet : ~2,48% (~1/40 paquets)
  */
 export const DRAW = {
-  standard: [545000, 240000, 120000, 50000, 30000, 10000, 5000] as const,
-  guaranteed: [0, 500000, 260000, 110000, 70000, 40000, 20000] as const,
+  standard: [547000, 240000, 120000, 50000, 30000, 10000, 3000] as const,
+  guaranteed: [0, 507000, 260000, 110000, 70000, 40000, 13000] as const,
 };
 
 export const CATS: Record<CategoryId, { label: string }> = {

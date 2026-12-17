@@ -179,14 +179,25 @@ function pickWeighted(weights: readonly number[]): number {
   return weights.length - 1;
 }
 
+function shufflePool<T>(items: T[]): T[] {
+  const arr = items.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = randInt(i + 1);
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
 /**
  * Tirage véritablement pondéré par rareté :
  * - On tire d'abord la rareté selon la table de probabilités exacte (DRAW.standard pour les cartes 1–4,
  *   DRAW.guaranteed pour la 5e carte).
- * - Ensuite on pioche une carte de cette rareté (en privilégiant une carte pas encore tirée dans le
- *   même paquet s'il en reste, sinon parmi toutes les cartes de cette rareté pour ne jamais fausser
- *   les probabilités).
- * - Les doublons entre paquets (ou si un niveau de rareté n'a qu'une carte) sont possibles.
+ * - Chaque pool de rareté est mélangé uniformément (anciennes et nouvelles cartes confondues,
+ *   sans aucune priorité aux cartes récentes ou non possédées).
+ * - On privilégie une carte pas encore tirée dans le même paquet s'il en reste, sinon parmi
+ *   toutes les cartes de cette rareté pour ne jamais fausser les probabilités.
  */
 export function drawBooster(
   catalog: AtlasCard[] = CATALOG,
@@ -196,7 +207,7 @@ export function drawBooster(
   const rarities: RarityId[] = [1, 2, 3, 4, 5, 6, 7];
 
   const allPools = rarities.map((r) =>
-    catalog.filter((c) => c.rarity_id === r && c.is_drawable),
+    shufflePool(catalog.filter((c) => c.rarity_id === r && c.is_drawable)),
   );
 
   for (let pos = 0; pos < CONFIG.CARDS_PER_BOOSTER; pos++) {
