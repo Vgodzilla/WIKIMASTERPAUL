@@ -1339,6 +1339,110 @@ const FAIT_RAW: Array<{
     subject: 'Joanny',
     quote: 'A un sac plus grand que le nombre de victoires de Saint-Étienne face à Lyon.',
   },
+  {
+    id: 'F-089',
+    display_number: 114,
+    rarity_id: 3,
+    name: 'Fait sur Mathéo',
+    subject: 'Mathéo',
+    quote: 'A mis le feu au O’Miami.',
+  },
+  {
+    id: 'F-090',
+    display_number: 115,
+    rarity_id: 1,
+    name: 'Fait sur Hippolyte',
+    subject: 'Hippolyte',
+    quote: 'Le Bommel se souvient encore de ses pas de danse.',
+  },
+  {
+    id: 'F-091',
+    display_number: 116,
+    rarity_id: 1,
+    name: 'Fait sur Charles',
+    subject: 'Charles',
+    quote: 'Son film préféré est Barbie.',
+  },
+  {
+    id: 'F-092',
+    display_number: 117,
+    rarity_id: 3,
+    name: 'Fait sur Élisa',
+    subject: 'Élisa',
+    quote: 'A le seum que Sarah ait eu une meilleure note en SIG.',
+  },
+  {
+    id: 'F-093',
+    display_number: 118,
+    rarity_id: 1,
+    name: 'Fait sur Marc',
+    subject: 'Marc',
+    quote: 'Ambassadeur de Wallon-Capel.',
+  },
+  {
+    id: 'F-094',
+    display_number: 119,
+    rarity_id: 7,
+    name: 'Fait sur Edern',
+    subject: 'Edern',
+    quote: 'A voté Macron.',
+  },
+  {
+    id: 'F-095',
+    display_number: 120,
+    rarity_id: 5,
+    name: 'Fait sur Mathéo',
+    subject: 'Mathéo',
+    quote: 'A sûrement des caleçons bretons.',
+  },
+  {
+    id: 'F-096',
+    display_number: 121,
+    rarity_id: 1,
+    name: 'Fait sur Mathéo',
+    subject: 'Mathéo',
+    quote: '« Gneu gneu, c’est nul ton jeu », alors qu’il ouvre cette carte.',
+  },
+  {
+    id: 'F-097',
+    display_number: 122,
+    rarity_id: 5,
+    name: 'Fait sur Marc',
+    subject: 'Marc',
+    quote: 'A regardé bizarrement MygaloblackHurricane quand il a parlé d’araignées au self.',
+  },
+  {
+    id: 'F-098',
+    display_number: 123,
+    rarity_id: 1,
+    name: 'Fait sur Jon',
+    subject: 'Jon',
+    quote: 'A un abonnement Claude.',
+  },
+  {
+    id: 'F-099',
+    display_number: 124,
+    rarity_id: 1,
+    name: 'Fait sur Jon',
+    subject: 'Jon',
+    quote: 'A une moustache.',
+  },
+  {
+    id: 'F-100',
+    display_number: 125,
+    rarity_id: 2,
+    name: 'Fait sur Jon',
+    subject: 'Jon',
+    quote: 'Trouve que Bayonne est de gauche (lol… hein).',
+  },
+  {
+    id: 'F-101',
+    display_number: 126,
+    rarity_id: 7,
+    name: 'Fait sur Terence',
+    subject: 'Terence',
+    quote: 'Les légendes racontent qu’il avait le béguin pour une certaine blonde.',
+  },
 ];
 
 const FAIT_CARDS: AtlasCard[] = FAIT_RAW.map((c) => ({
@@ -1359,10 +1463,97 @@ const FAIT_CARDS: AtlasCard[] = FAIT_RAW.map((c) => ({
   is_drawable: true,
 }));
 
+interface ObjetRaw {
+  id: string;
+  display_number: number;
+  name: string;
+  quote: string;
+  image_url?: string;
+  svg_art?: 'apple' | 'sephora';
+}
+
+const OBJET_RAW: ObjetRaw[] = [
+  {
+    id: 'OBJ-001',
+    display_number: 127,
+    name: 'Pangolin imprimé en 3D',
+    quote: 'Très réconfortant quand Boissonade te regarde.',
+    image_url: './src/assets/images/obj_pangolin_3d_1797548655590.jpg',
+  },
+  {
+    id: 'OBJ-002',
+    display_number: 128,
+    name: 'Téléphone de Marc',
+    quote: 'Réagit aux crachats de Marc.',
+    image_url: './src/assets/images/obj_marc_phone_1797548660697.jpg',
+  },
+  {
+    id: 'OBJ-003',
+    display_number: 129,
+    name: 'PS Vita',
+    quote: 'A mystérieusement disparu le jour même où la Bretagne a été critiquée.',
+    image_url: './src/assets/images/obj_ps_vita_1797548655189.jpg',
+  },
+  {
+    id: 'OBJ-004',
+    display_number: 130,
+    name: 'Apple',
+    quote: 'Jon et Sarah sont sponsorisés.',
+    svg_art: 'apple',
+  },
+  {
+    id: 'OBJ-005',
+    display_number: 131,
+    name: 'Appareil photo de Sera',
+    quote: 'Ambleteuse a enfin de nouvelles photos.',
+    image_url: './src/assets/images/obj_sera_camera_1797548656668.jpg',
+  },
+  {
+    id: 'OBJ-006',
+    display_number: 132,
+    name: 'Carnet d’Hippolyte',
+    quote: 'Il doit sûrement dire des dingueries, mais qui va le lire ?',
+    image_url: './src/assets/images/obj_hippolyte_notebook_1797548657855.jpg',
+  },
+  {
+    id: 'OBJ-007',
+    display_number: 133,
+    name: 'Sephora',
+    quote: 'Le maquillage de Shirine vient probablement de là-bas.',
+    svg_art: 'sephora',
+  },
+  {
+    id: 'OBJ-008',
+    display_number: 134,
+    name: 'Fiches de révision d’Aglaé',
+    quote: 'Elle vit au Moyen Âge, mdr.',
+    image_url: './src/assets/images/obj_aglae_flashcards_1797548663455.jpg',
+  },
+];
+
+const OBJET_CARDS: AtlasCard[] = OBJET_RAW.map((c) => ({
+  id: c.id,
+  display_number: c.display_number,
+  category_id: 'O',
+  subcategory: 'Les objets',
+  rarity_id: 5,
+  name: c.name,
+  short_description: c.quote,
+  long_description: '',
+  key_points: [],
+  card_type: 'objet',
+  image_url: c.image_url,
+  svg_art: c.svg_art,
+  sources: [],
+  provisional: false,
+  is_drawable: true,
+}));
+
 export const CATALOG: AtlasCard[] = [
   ...LOT1_RAW.map((c) => ({ ...c, provisional: true, is_drawable: true })),
   ...MASTER_PAUL_CARDS,
   ...FAIT_CARDS,
+  ...OBJET_CARDS,
   ...DEMO_RAW.map((c) => ({ ...c, is_drawable: false })),
 ];
 
@@ -1372,6 +1563,8 @@ export const BY_ID: Record<string, AtlasCard> = Object.fromEntries(
 
 export const CONFIG = {
   CARDS_PER_BOOSTER: 5,
+  OBJET_CARDS_PER_BOOSTER: 3,
+  OBJET_BOOSTER_PCT: 3, // 3 % de chance de tirer le booster spécial « Les objets »
   BOOSTERS_PER_SLOT: 1,
   INITIAL_BOOSTERS: 3,
   STOCK_CAP_BOOSTERS: 10,
@@ -1397,6 +1590,7 @@ export const CATS: Record<CategoryId, { label: string }> = {
   D: { label: 'Territoire' },
   E: { label: 'Concept' },
   F: { label: 'Fait' },
+  O: { label: 'Objet' },
 };
 
 export const RAR: Record<RarityId, { label: string; ab: string }> = {

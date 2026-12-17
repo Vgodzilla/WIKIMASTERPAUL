@@ -54,7 +54,12 @@ export function RevealStage({
       }
       setPlayFx(false);
       const card = BY_ID[opening.cards[cardIndex].id];
-      if (card && card.rarity_id >= 3 && motionMode !== 'none') {
+      if (
+        card &&
+        card.rarity_id >= 3 &&
+        card.card_type !== 'objet' &&
+        motionMode !== 'none'
+      ) {
         fxTimerRef.current = window.setTimeout(() => {
           if (aliveRef.current) setPlayFx(true);
         }, motionDuration(380, motionMode));
@@ -152,6 +157,7 @@ export function RevealStage({
     >
       <div className="rv">
         <p className="rv-count">
+          {opening.packKind === 'objets' ? 'Les objets · ' : ''}
           Carte <b>{idx + 1}</b> / {total}
         </p>
 

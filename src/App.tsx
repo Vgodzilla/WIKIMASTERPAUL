@@ -329,6 +329,11 @@ export default function App() {
           {tab === 'paquets' && (
             <HomeView
               available={state.available}
+              packKind={
+                state.available > 0
+                  ? (state.nextPackKind ?? 'classic')
+                  : 'classic'
+              }
               nextLabel={nextSlotLabel(state)}
               countdown={countdown}
               hasPending={hasPending}
@@ -527,6 +532,12 @@ export default function App() {
                 tirées aléatoirement parmi tout le catalogue (la 5e carte est
                 garantie Peu commune ou plus ; les cartes <b>PRIME</b> tombent
                 en moyenne 1 fois tous les 40 paquets).
+              </li>
+              <li>
+                <b>Paquet spécial « Les objets »</b> (jaune pâle) : à chaque
+                paquet, tu as <b>{CONFIG.OBJET_BOOSTER_PCT} %</b> de chance de
+                tomber sur ce booster contenant{' '}
+                <b>{CONFIG.OBJET_CARDS_PER_BOOSTER} cartes Objets</b> exclusives.
               </li>
               <li>
                 Les doublons peuvent tomber au tirage, mais ne s’accumulent pas

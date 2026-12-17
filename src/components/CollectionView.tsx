@@ -184,6 +184,7 @@ export function CollectionView({
           <option value="">Toutes les catégories</option>
           <option value="A">Personnalités</option>
           <option value="F">Faits</option>
+          <option value="O">Objets</option>
           <option value="C">Organismes</option>
           <option value="E">Concepts</option>
         </select>

@@ -190,6 +190,7 @@ export async function loadCloudState(
       CONFIG.STOCK_CAP_BOOSTERS,
       Math.max(0, Number(cloudProfile.available_boosters) || 0),
     ),
+    nextPackKind: localState.nextPackKind,
     collection,
     openings: [],
     settings: localState.settings,

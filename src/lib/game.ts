@@ -6,6 +6,7 @@ import type {
   CollectionEntry,
   DrawnCard,
   MotionPref,
+  PackKind,
   ProfileTheme,
   RarityId,
   UserProfile,
@@ -23,6 +24,10 @@ export function defaultProfile(): UserProfile {
   };
 }
 
+export function rollNextPackKind(): PackKind {
+  return randInt(100) < CONFIG.OBJET_BOOSTER_PCT ? 'objets' : 'classic';
+}
+
 export function freshState(): AppState {
   const now = Date.now();
   return {
@@ -32,6 +37,7 @@ export function freshState(): AppState {
     offsetMs: 0,
     lastSlot: 0,
     available: CONFIG.INITIAL_BOOSTERS,
+    nextPackKind: rollNextPackKind(),
     collection: {},
     openings: [],
     settings: { motion: null },
@@ -78,6 +84,10 @@ export function loadState(): AppState {
           0,
         ),
       ),
+      nextPackKind:
+        parsed.nextPackKind === 'objets' || parsed.nextPackKind === 'classic'
+          ? parsed.nextPackKind
+          : rollNextPackKind(),
       collection: normalizeCollection(parsed.collection),
       settings: { motion: parsed.settings?.motion ?? null },
       profile: {
@@ -207,7 +217,11 @@ export function drawBooster(
   const rarities: RarityId[] = [1, 2, 3, 4, 5, 6, 7];
 
   const allPools = rarities.map((r) =>
-    shufflePool(catalog.filter((c) => c.rarity_id === r && c.is_drawable)),
+    shufflePool(
+      catalog.filter(
+        (c) => c.rarity_id === r && c.is_drawable && c.card_type !== 'objet',
+      ),
+    ),
   );
 
   for (let pos = 0; pos < CONFIG.CARDS_PER_BOOSTER; pos++) {
@@ -233,6 +247,26 @@ export function drawBooster(
   return picked.slice().sort((a, b) => a.rarity - b.rarity);
 }
 
+/**
+ * Tirage du paquet spécial « Les objets » (3 cartes distinctes parmi les cartes Objets).
+ */
+export function drawObjetBooster(
+  catalog: AtlasCard[] = CATALOG,
+): Array<{ id: string; rarity: RarityId }> {
+  const pool = shufflePool(
+    catalog.filter((c) => c.is_drawable && c.card_type === 'objet'),
+  );
+  if (pool.length === 0) {
+    throw new Error('Catalogue d’objets insuffisant');
+  }
+  const picked: Array<{ id: string; rarity: RarityId }> = [];
+  const count = Math.min(CONFIG.OBJET_CARDS_PER_BOOSTER, pool.length);
+  for (let i = 0; i < count; i++) {
+    picked.push({ id: pool[i].id, rarity: pool[i].rarity_id });
+  }
+  return picked;
+}
+
 function uid(): string {
   return 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
@@ -243,7 +277,10 @@ export function performOpenBooster(
   const { state } = syncSlots(inputState);
   if (state.available < 1) return null;
 
-  const drawn = drawBooster(CATALOG);
+  const packKind: PackKind =
+    state.nextPackKind === 'objets' ? 'objets' : 'classic';
+  const drawn =
+    packKind === 'objets' ? drawObjetBooster(CATALOG) : drawBooster(CATALOG);
   const at = nowVirtual(state);
   const nextCollection = { ...state.collection };
   const cards: DrawnCard[] = [];
@@ -262,11 +299,13 @@ export function performOpenBooster(
     at,
     cards,
     revealed: false,
+    packKind,
   };
 
   const nextState: AppState = {
     ...state,
     available: state.available - 1,
+    nextPackKind: rollNextPackKind(),
     collection: nextCollection,
     openings: [...state.openings, opening],
   };

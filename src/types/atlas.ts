@@ -1,6 +1,8 @@
-export type CategoryId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+export type CategoryId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'O';
 
 export type RarityId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export type PackKind = 'classic' | 'objets';
 
 export type TabId = 'paquets' | 'collection' | 'profil';
 
@@ -25,7 +27,9 @@ export interface AtlasCard {
   long_description: string;
   key_points: string[];
   facts?: string[];
-  card_type?: 'fait';
+  card_type?: 'fait' | 'objet';
+  image_url?: string;
+  svg_art?: 'apple' | 'sephora';
   score_override?: { prime: number; cool: number };
   sources: CardSource[];
   editorial_status?: 'to_verify' | 'verified';
@@ -51,6 +55,7 @@ export interface BoosterOpening {
   at: number;
   cards: DrawnCard[];
   revealed: boolean;
+  packKind?: PackKind;
 }
 
 export interface Vitrine {
@@ -73,6 +78,7 @@ export interface AppState {
   offsetMs: number;
   lastSlot: number;
   available: number;
+  nextPackKind?: PackKind;
   collection: Record<string, CollectionEntry>;
   openings: BoosterOpening[];
   settings: {

@@ -1,8 +1,10 @@
 import { CONFIG } from '../data/catalog';
+import type { PackKind } from '../types/atlas';
 import { PackSvg } from './PackSvg';
 
 interface HomeViewProps {
   available: number;
+  packKind: PackKind;
   nextLabel: string;
   countdown: string;
   hasPending: boolean;
@@ -15,6 +17,7 @@ interface HomeViewProps {
 
 export function HomeView({
   available,
+  packKind,
   nextLabel,
   countdown,
   hasPending,
@@ -26,6 +29,7 @@ export function HomeView({
 }: HomeViewProps) {
   const cap = CONFIG.STOCK_CAP_BOOSTERS;
   const isLoading = openingPhase !== 'idle';
+  const isObjets = available > 0 && packKind === 'objets';
 
   const sectionClass = [
     'home',
@@ -39,24 +43,28 @@ export function HomeView({
   return (
     <div className="wrap">
       <section className={sectionClass}>
-        <h1>Ouvrir un paquet</h1>
+        <h1>{isObjets ? 'Paquet Les objets' : 'Ouvrir un paquet'}</h1>
         <p className="sub">
-          Découvrez {CONFIG.CARDS_PER_BOOSTER} cartes Master Paul
+          {isObjets
+            ? `Paquet spécial · Découvrez ${CONFIG.OBJET_CARDS_PER_BOOSTER} cartes Objets`
+            : `Découvrez ${CONFIG.CARDS_PER_BOOSTER} cartes Master Paul`}
         </p>
         <button className="link" onClick={onHow}>
           Comment ça marche &amp; chances de tirage ?
         </button>
 
-        <div className={`pk${available < 1 ? ' empty' : ''}`}>
-          <PackSvg />
+        <div
+          className={`pk${available < 1 ? ' empty' : ''}${isObjets ? ' objets' : ''}`}
+        >
+          <PackSvg variant={isObjets ? 'objets' : 'classic'} />
         </div>
 
         <button
-          className={`open${available < 1 ? ' off' : ''}${isLoading ? ' loading' : ''}`}
+          className={`open${available < 1 ? ' off' : ''}${isLoading ? ' loading' : ''}${isObjets ? ' objets' : ''}`}
           disabled={available < 1 || isLoading}
           onClick={onOpen}
         >
-          {isLoading ? 'Ouverture…' : 'Ouvrir'}
+          {isLoading ? 'Ouverture…' : isObjets ? 'Ouvrir · Les objets' : 'Ouvrir'}
         </button>
 
         <div className="panel" role="status">

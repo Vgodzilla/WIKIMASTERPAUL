@@ -203,6 +203,10 @@ nav.tabs button[aria-current="page"] {
   overflow: visible;
 }
 
+.pk.objets {
+  filter: drop-shadow(0 0 26px rgba(246, 231, 156, 0.34));
+}
+
 .pk.empty {
   opacity: 0.45;
   filter: none;
@@ -223,6 +227,10 @@ nav.tabs button[aria-current="page"] {
   color: var(--accent);
   letter-spacing: -0.005em;
   transition: opacity 0.3s;
+}
+
+.open.objets {
+  color: #f6e79c;
 }
 
 .open[disabled] {
@@ -448,6 +456,60 @@ nav.tabs button[aria-current="page"] {
   to {
     --ang: 360deg;
   }
+}
+
+.card.objet {
+  --rc: #ead97f;
+  --rd: #8a6c14;
+  --tint: #fefbe8;
+  border: 0;
+  background: #fffdf2;
+  box-shadow:
+    0 0 0 3px #f3e496,
+    0 10px 28px rgba(0, 0, 0, 0.48),
+    0 0 26px rgba(246, 231, 156, 0.24);
+}
+
+.card.objet.play,
+.card.objet.live {
+  animation: none;
+}
+
+.card.objet .c-img {
+  background: #fbf2c4;
+}
+
+.card.objet .c-photo,
+.card.objet .c-svg-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card.objet .c-badge {
+  background: rgba(43, 35, 8, 0.84);
+  color: #fef6c7;
+  z-index: 2;
+}
+
+.card.objet .c-pill {
+  z-index: 2;
+}
+
+.card.objet .c-body {
+  background: linear-gradient(180deg, #fffdf2, #fdf6d4);
+}
+
+.card.objet .c-foot {
+  background: #fbf2c4;
+  border-top-color: rgba(138, 108, 20, 0.14);
+}
+
+.card.objet .c-quote {
+  color: #2b2308;
 }
 
 .c-img {
@@ -1436,7 +1498,7 @@ select.dd option {
   flex-basis: 45%;
 }
 
-.card.coll:not(.r7) .c-img {
+.card.coll:not(.r7):not(.objet) .c-img {
   background: linear-gradient(
     165deg,
     color-mix(in srgb, var(--rc) 62%, #fff),
@@ -1448,7 +1510,7 @@ select.dd option {
   padding: 3.4cqw 4.4cqw 0;
 }
 
-.card.coll:not(.r7) .c-body {
+.card.coll:not(.r7):not(.objet) .c-body {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--rc) 20%, #fff),
