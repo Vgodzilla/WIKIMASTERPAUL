@@ -1129,7 +1129,7 @@ const FAIT_RAW: Array<{
     rarity_id: 5,
     name: 'Fait sur Marion',
     subject: 'Marion',
-    quote: 'Met de l’autobronzant tous les jours, donc faut lâcher l’affaire avec Mygaloblackhurricane.',
+    quote: 'Met de l’autobronzant tous les jours.',
   },
   {
     id: 'F-063',
