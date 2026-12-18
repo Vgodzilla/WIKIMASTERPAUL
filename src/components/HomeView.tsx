@@ -29,8 +29,9 @@ export function HomeView({
 }: HomeViewProps) {
   const cap = CONFIG.STOCK_CAP_BOOSTERS;
   const isLoading = openingPhase !== 'idle';
-  const isObjets = available > 0 && packKind === 'objets';
-  const isDark = available > 0 && packKind === 'ulco_dark';
+  const showPack = isLoading || available > 0;
+  const isObjets = showPack && packKind === 'objets';
+  const isDark = showPack && packKind === 'ulco_dark';
   const activeVariant: PackKind = isObjets
     ? 'objets'
     : isDark

@@ -62,13 +62,44 @@ function normalizeCollection(
   return next;
 }
 
+const DEV_TEST_GRANT_PREFIX = 'atlas-jpe-dev-grant-ulco-10-';
+
+export function isLocalDevPreview(): boolean {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  return (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host.startsWith('ais-dev-')
+  );
+}
+
+export function applyDevTestPackGrant(
+  state: AppState,
+  scope: 'local' | 'cloud',
+): AppState {
+  if (!isLocalDevPreview()) return state;
+  const key = `${DEV_TEST_GRANT_PREFIX}${scope}`;
+  try {
+    if (localStorage.getItem(key) === '1') return state;
+    localStorage.setItem(key, '1');
+  } catch {
+    return state;
+  }
+  return {
+    ...state,
+    available: state.available + 10,
+  };
+}
+
 export function loadState(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return freshState();
+    if (!raw) return applyDevTestPackGrant(freshState(), 'local');
     const parsed = JSON.parse(raw) as Partial<AppState>;
     const now = Date.now();
     const isLegacySlot = (parsed.v ?? 1) < 3;
+    const maxCap = isLocalDevPreview() ? 30 : CONFIG.STOCK_CAP_BOOSTERS;
 
     const merged: AppState = {
       ...freshState(),
@@ -80,7 +111,7 @@ export function loadState(): AppState {
         : (parsed.slot0Start ?? Math.floor(now / CONFIG.SLOT_MS) * CONFIG.SLOT_MS),
       lastSlot: isLegacySlot ? 0 : (parsed.lastSlot ?? 0),
       available: Math.min(
-        CONFIG.STOCK_CAP_BOOSTERS,
+        maxCap,
         Math.max(
           (parsed.v ?? 1) < 2
             ? Math.max(parsed.available ?? 0, 1)
@@ -107,9 +138,9 @@ export function loadState(): AppState {
         },
       },
     };
-    return syncSlots(merged).state;
+    return applyDevTestPackGrant(syncSlots(merged).state, 'local');
   } catch {
-    return freshState();
+    return applyDevTestPackGrant(freshState(), 'local');
   }
 }
 

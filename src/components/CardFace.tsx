@@ -191,13 +191,15 @@ export function CardFace({
 
       <div className="c-body">
         <div className="c-name">{card.name}</div>
-        <div className="c-sub">
-          <CategoryIcon cat={card.category_id} />
-          <span>
-            {cat.label}
-            {card.subcategory ? ` · ${card.subcategory}` : ''}
-          </span>
-        </div>
+        {!isObjet && (
+          <div className="c-sub">
+            <CategoryIcon cat={card.category_id} />
+            <span>
+              {cat.label}
+              {card.subcategory ? ` · ${card.subcategory}` : ''}
+            </span>
+          </div>
+        )}
         <div className="c-desc">
           {isFait || isObjet || isDark ? (
             card.facts && card.facts.length > 1 && !coll ? (

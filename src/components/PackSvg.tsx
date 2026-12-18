@@ -266,7 +266,7 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
           <>
             <text
               x="100"
-              y="124"
+              y="134"
               fontSize="17"
               fontWeight="700"
               fill="#2b2308"
@@ -274,18 +274,8 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
             >
               LES OBJETS
             </text>
-            <text
-              x="100"
-              y="142"
-              fontSize="10.5"
-              fontWeight="700"
-              fill="#8a6c14"
-              letterSpacing="2.1"
-            >
-              3 CARTES · 3 %
-            </text>
             <g
-              transform="translate(75 162)"
+              transform="translate(75 156)"
               fill="none"
               stroke="#2b2308"
               strokeWidth="2.1"

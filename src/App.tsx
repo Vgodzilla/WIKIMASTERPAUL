@@ -12,6 +12,7 @@ import {
   syncProfileToCloud,
 } from './lib/cloudSync';
 import {
+  applyDevTestPackGrant,
   drawBooster,
   isValidPseudonym,
   loadState,
@@ -31,6 +32,7 @@ import type {
   AtlasCard,
   BoosterOpening,
   CollectionFilters,
+  PackKind,
   RarityId,
   TabId,
   UserProfile,
@@ -48,9 +50,7 @@ export default function App() {
     sort: '',
     page: 1,
   });
-  const [countdown, setCountdown] = useState(() =>
-    nextSlotCountdown(loadState()),
-  );
+  const [countdown, setCountdown] = useState(() => nextSlotCountdown(state));
 
   const [userId, setUserId] = useState<string | null>(null);
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
@@ -58,6 +58,7 @@ export default function App() {
   const [openingPhase, setOpeningPhase] = useState<'idle' | 'dim' | 'gone'>(
     'idle',
   );
+  const [openingPackKind, setOpeningPackKind] = useState<PackKind | null>(null);
   const [activeReveal, setActiveReveal] = useState<BoosterOpening | null>(null);
   const [justReturned, setJustReturned] = useState(false);
 
@@ -67,7 +68,7 @@ export default function App() {
   } | null>(null);
 
   const [modal, setModal] = useState<ActiveModal>(() =>
-    loadState().pseudonym ? null : 'pseudo',
+    state.pseudonym ? null : 'pseudo',
   );
   const [pseudoInput, setPseudoInput] = useState('');
   const [pseudoErr, setPseudoErr] = useState('');
@@ -105,7 +106,10 @@ export default function App() {
       setUserId(uid);
       setAccountEmail(email);
       try {
-        const cloudState = await loadCloudState(uid, stateRef.current);
+        const cloudState = applyDevTestPackGrant(
+          await loadCloudState(uid, stateRef.current),
+          'cloud',
+        );
         if (cancelled) return;
         setState(cloudState);
         if (cloudState.pseudonym) {
@@ -204,6 +208,7 @@ export default function App() {
     const res = performOpenBooster(stateRef.current);
     if (!res) return;
 
+    setOpeningPackKind(res.opening.packKind ?? 'classic');
     setState(res.nextState);
     if (userIdRef.current) {
       const newCardIds = res.opening.cards
@@ -243,6 +248,7 @@ export default function App() {
       }));
       setActiveReveal(null);
       setOpeningPhase('idle');
+      setOpeningPackKind(null);
       setTab('paquets');
       setJustReturned(true);
       announce(
@@ -330,9 +336,10 @@ export default function App() {
             <HomeView
               available={state.available}
               packKind={
-                state.available > 0
+                openingPackKind ??
+                (state.available > 0
                   ? (state.nextPackKind ?? 'classic')
-                  : 'classic'
+                  : 'classic')
               }
               nextLabel={nextSlotLabel(state)}
               countdown={countdown}
