@@ -1,6 +1,7 @@
 import { CATS, RAR } from '../data/catalog';
 import { numLabel } from '../lib/game';
 import type { AtlasCard, CategoryId } from '../types/atlas';
+import { ObjetSvgArt } from './ObjetSvgArt';
 
 function CategoryIcon({ cat }: { cat: CategoryId }) {
   return (
@@ -50,122 +51,6 @@ function CategoryIcon({ cat }: { cat: CategoryId }) {
           <line x1="12" y1="12" x2="12" y2="21" />
         </>
       )}
-    </svg>
-  );
-}
-
-function ObjetSvgArt({ kind }: { kind: 'apple' | 'sephora' }) {
-  if (kind === 'apple') {
-    return (
-      <svg
-        className="c-svg-art"
-        viewBox="0 0 240 180"
-        role="presentation"
-        aria-hidden="true"
-      >
-        <defs>
-          <radialGradient id="obj-ap-bg" cx="50%" cy="46%" r="65%">
-            <stop offset="0%" stopColor="#fffce8" />
-            <stop offset="100%" stopColor="#f5e6a4" />
-          </radialGradient>
-          <linearGradient id="obj-ap-metal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f3f5f7" />
-            <stop offset="45%" stopColor="#cbd2d9" />
-            <stop offset="100%" stopColor="#7b8794" />
-          </linearGradient>
-        </defs>
-        <rect width="240" height="180" fill="url(#obj-ap-bg)" />
-        <ellipse cx="120" cy="146" rx="44" ry="8" fill="#cbb768" opacity=".32" />
-        <g transform="translate(120 92)">
-          <path
-            d="M3-52c7-9 17-12 24-11 1 10-5 20-12 25-6 5-15 8-22 7-1-9 4-15 10-21z"
-            fill="url(#obj-ap-metal)"
-            stroke="#52606d"
-            strokeWidth="1.4"
-          />
-          <path
-            d="M36-10c0 16 12 24 13 25-2 6-6 14-12 21-6 8-12 15-21 15-8 0-11-5-21-5s-13 5-21 5c-8 0-15-8-21-16-12-17-19-46-8-64 6-9 16-15 26-15 9 0 16 5 21 5 5 0 14-6 24-5 4 0 16 2 24 13-1 1-14 8-14 21z"
-            fill="url(#obj-ap-metal)"
-            stroke="#52606d"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M-24-28c-7 9-9 22-5 35"
-            fill="none"
-            stroke="#ffffff"
-            strokeOpacity=".65"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-        </g>
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      className="c-svg-art"
-      viewBox="0 0 240 180"
-      role="presentation"
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id="obj-sp-bg" cx="50%" cy="46%" r="65%">
-          <stop offset="0%" stopColor="#fffce8" />
-          <stop offset="100%" stopColor="#f5e6a4" />
-        </radialGradient>
-        <clipPath id="obj-sp-bag">
-          <rect x="74" y="48" width="92" height="104" rx="6" />
-        </clipPath>
-      </defs>
-      <rect width="240" height="180" fill="url(#obj-sp-bg)" />
-      <ellipse cx="120" cy="156" rx="52" ry="8" fill="#cbb768" opacity=".32" />
-      <path
-        d="M98 52V38c0-11 9-19 22-19s22 8 22 19v14"
-        fill="none"
-        stroke="#18181b"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      <g clipPath="url(#obj-sp-bag)">
-        <rect x="74" y="48" width="92" height="104" fill="#ffffff" />
-        <rect x="74" y="48" width="13" height="104" fill="#141416" />
-        <rect x="100" y="48" width="13" height="104" fill="#141416" />
-        <rect x="126" y="48" width="13" height="104" fill="#141416" />
-        <rect x="152" y="48" width="14" height="104" fill="#141416" />
-      </g>
-      <rect
-        x="74"
-        y="48"
-        width="92"
-        height="104"
-        rx="6"
-        fill="none"
-        stroke="#141416"
-        strokeWidth="2"
-      />
-      <rect
-        x="86"
-        y="86"
-        width="68"
-        height="26"
-        rx="4"
-        fill="#141416"
-        stroke="#f5e6a4"
-        strokeWidth="1.5"
-      />
-      <text
-        x="120"
-        y="103"
-        textAnchor="middle"
-        fontFamily="Outfit,Inter,sans-serif"
-        fontSize="11.5"
-        fontWeight="700"
-        letterSpacing="2.4"
-        fill="#ffffff"
-      >
-        SEPHORA
-      </text>
     </svg>
   );
 }
@@ -294,9 +179,9 @@ export function CardFace({
                   ))}
                 </ul>
               </blockquote>
-            ) : (
+            ) : card.short_description ? (
               <blockquote className="c-quote">{card.short_description}</blockquote>
-            )
+            ) : null
           ) : card.facts && card.facts.length > 0 && !coll ? (
             <ul className="c-facts">
               {card.facts.map((fact, idx) => (

@@ -16,6 +16,18 @@ export interface CardSource {
   verified_on?: string;
 }
 
+export type ObjetSvgKind =
+  | 'apple'
+  | 'sephora'
+  | 'portfolio'
+  | 'stylo_brest'
+  | 'paquet_clopes'
+  | 'ongle'
+  | 'casquette_mit'
+  | 'verre_ulco'
+  | 'puff'
+  | 'poster_tinder';
+
 export interface AtlasCard {
   id: string;
   display_number: number;
@@ -29,7 +41,7 @@ export interface AtlasCard {
   facts?: string[];
   card_type?: 'fait' | 'objet';
   image_url?: string;
-  svg_art?: 'apple' | 'sephora';
+  svg_art?: ObjetSvgKind;
   score_override?: { prime: number; cool: number };
   sources: CardSource[];
   editorial_status?: 'to_verify' | 'verified';

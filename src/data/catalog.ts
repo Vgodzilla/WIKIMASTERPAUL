@@ -1,4 +1,10 @@
-import type { AtlasCard, CategoryId, ProfileTheme, RarityId } from '../types/atlas';
+import type {
+  AtlasCard,
+  CategoryId,
+  ObjetSvgKind,
+  ProfileTheme,
+  RarityId,
+} from '../types/atlas';
 
 const LOT1_RAW: Omit<AtlasCard, 'provisional' | 'is_drawable'>[] = [
   {
@@ -1469,7 +1475,7 @@ interface ObjetRaw {
   name: string;
   quote: string;
   image_url?: string;
-  svg_art?: 'apple' | 'sephora';
+  svg_art?: ObjetSvgKind;
 }
 
 const OBJET_RAW: ObjetRaw[] = [
@@ -1528,6 +1534,104 @@ const OBJET_RAW: ObjetRaw[] = [
     name: 'Fiches de révision d’Aglaé',
     quote: 'Elle vit au Moyen Âge, mdr.',
     image_url: './src/assets/images/obj_aglae_flashcards_1797548663455.jpg',
+  },
+  {
+    id: 'OBJ-009',
+    display_number: 135,
+    name: 'Cuillère en bois du RU',
+    quote: '',
+    image_url: './src/assets/images/obj_cuillere_ru_1797633608105.jpg',
+  },
+  {
+    id: 'OBJ-010',
+    display_number: 136,
+    name: 'Portfolio de Tidiane, architecte',
+    quote: '',
+    svg_art: 'portfolio',
+  },
+  {
+    id: 'OBJ-011',
+    display_number: 137,
+    name: 'Papier brûlé du O’Miami Tacos',
+    quote: '',
+    image_url: './src/assets/images/obj_papier_omiami_1797633613327.jpg',
+  },
+  {
+    id: 'OBJ-012',
+    display_number: 138,
+    name: 'Stylo de Brest de Mathéo',
+    quote: '',
+    svg_art: 'stylo_brest',
+  },
+  {
+    id: 'OBJ-013',
+    display_number: 139,
+    name: 'Paquet de cigarettes d’Edern',
+    quote: '',
+    svg_art: 'paquet_clopes',
+  },
+  {
+    id: 'OBJ-014',
+    display_number: 140,
+    name: 'Ongle de Sarah',
+    quote: '',
+    svg_art: 'ongle',
+  },
+  {
+    id: 'OBJ-015',
+    display_number: 141,
+    name: 'Casquette MIT de Charles',
+    quote: '',
+    svg_art: 'casquette_mit',
+  },
+  {
+    id: 'OBJ-016',
+    display_number: 142,
+    name: 'Mitsubishi miniature de MygaloblackHurricane',
+    quote: '',
+    image_url: './src/assets/images/obj_mitsubishi_mini_1797633609130.jpg',
+  },
+  {
+    id: 'OBJ-017',
+    display_number: 143,
+    name: 'Frite dans l’huile d’olive',
+    quote: '',
+    image_url: './src/assets/images/obj_frite_olive_1797633609142.jpg',
+  },
+  {
+    id: 'OBJ-018',
+    display_number: 144,
+    name: 'Verre de l’ULCO avec le café d’Hippolyte',
+    quote: '',
+    svg_art: 'verre_ulco',
+  },
+  {
+    id: 'OBJ-019',
+    display_number: 145,
+    name: 'Poudre de maquillage de Shirine',
+    quote: '',
+    image_url: './src/assets/images/obj_poudre_shirine_1797633612001.jpg',
+  },
+  {
+    id: 'OBJ-020',
+    display_number: 146,
+    name: 'Puff de Marion',
+    quote: '',
+    svg_art: 'puff',
+  },
+  {
+    id: 'OBJ-021',
+    display_number: 147,
+    name: 'Paquet de fruits de mer du Crotoy',
+    quote: '',
+    image_url: './src/assets/images/obj_fruits_mer_1797633610967.jpg',
+  },
+  {
+    id: 'OBJ-022',
+    display_number: 148,
+    name: 'Poster Tinder à Anvers',
+    quote: '',
+    svg_art: 'poster_tinder',
   },
 ];
 
