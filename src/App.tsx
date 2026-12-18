@@ -540,6 +540,13 @@ export default function App() {
                 <b>{CONFIG.OBJET_CARDS_PER_BOOSTER} cartes Objets</b> exclusives.
               </li>
               <li>
+                <b>Paquet spécial « La face sombre de l’ULCO »</b> (noir et
+                rouge) : <b>1 chance sur {CONFIG.DARK_BOOSTER_DENOM}</b> de
+                tomber sur ce booster contenant{' '}
+                <b>{CONFIG.DARK_CARDS_PER_BOOSTER} cartes Face sombre</b>{' '}
+                exclusives.
+              </li>
+              <li>
                 Les doublons peuvent tomber au tirage, mais ne s’accumulent pas
                 dans ta collection : seul un exemplaire est conservé.
               </li>

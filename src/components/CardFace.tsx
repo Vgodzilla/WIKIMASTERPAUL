@@ -51,6 +51,13 @@ function CategoryIcon({ cat }: { cat: CategoryId }) {
           <line x1="12" y1="12" x2="12" y2="21" />
         </>
       )}
+      {cat === 'S' && (
+        <>
+          <path d="M5 20v-8a7 7 0 0 1 14 0v8l-2.5-2-2.5 2-2-2-2 2-2.5-2L5 20z" />
+          <circle cx="9.5" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="14.5" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+        </>
+      )}
     </svg>
   );
 }
@@ -104,16 +111,20 @@ export function CardFace({
   const kp = card.key_points?.[0] ?? '';
   const isFait = card.card_type === 'fait';
   const isObjet = card.card_type === 'objet';
-  const isPrime = r === 7 && !isObjet;
+  const isDark = card.card_type === 'dark';
+  const isGolden = Boolean(card.is_golden);
+  const isPrime = r === 7 && !isObjet && !isDark;
   const maxStars = isPrime ? 7 : 6;
 
-  const ariaLabel = `Carte ${card.name}, ${cat.label}, rareté ${RAR[r].label}, ${r} étoile${r > 1 ? 's' : ''} sur ${maxStars}`;
+  const ariaLabel = `Carte ${card.name}, ${cat.label}, rareté ${RAR[r].label}${isGolden ? ' Golden' : ''}, ${r} étoile${r > 1 ? 's' : ''} sur ${maxStars}`;
 
   const className = [
     'card',
     `r${r}`,
     isFait ? 'fait' : '',
     isObjet ? 'objet' : '',
+    isDark ? 'dark' : '',
+    isGolden ? 'golden' : '',
     coll ? 'coll' : '',
     live && !isObjet ? 'live' : '',
     play && !isObjet ? 'play' : '',
@@ -123,6 +134,7 @@ export function CardFace({
 
   return (
     <div className={className} role="img" aria-label={ariaLabel}>
+      {isGolden && <i className="gold-glint" aria-hidden="true" />}
       <div className="c-img">
         {!isObjet && <i className="waves" />}
         {!isObjet && <i className="holo" />}
@@ -141,6 +153,21 @@ export function CardFace({
           />
         ) : isObjet && card.svg_art ? (
           <ObjetSvgArt kind={card.svg_art} />
+        ) : isDark ? (
+          <>
+            <svg className="dark-ghost" viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                d="M20 4C11 4 6 11 6 20v19l4.5-4 4.5 4 5-4 5 4 4.5-4 4.5 4V20C34 11 29 4 20 4z"
+                fill="currentColor"
+              />
+              <circle cx="15" cy="18" r="2.4" fill="#120507" />
+              <circle cx="25" cy="18" r="2.4" fill="#120507" />
+              <ellipse cx="20" cy="25" rx="2.2" ry="3.2" fill="#120507" />
+            </svg>
+            <span className="dark-title" aria-hidden="true">
+              FACE SOMBRE
+            </span>
+          </>
         ) : isFait ? (
           <span className="fait-title" aria-hidden="true">
             FAIT SUR
@@ -149,7 +176,9 @@ export function CardFace({
           <CompassEmblem />
         )}
         {!isPrime && (
-          <span className="c-badge">{isObjet ? 'OBJ' : RAR[r].ab}</span>
+          <span className="c-badge">
+            {isObjet ? 'OBJ' : isDark ? 'ULCO' : isGolden ? 'GOLD' : RAR[r].ab}
+          </span>
         )}
         {isNew ? (
           <span className="c-pill new">NOUVELLE</span>
@@ -170,7 +199,7 @@ export function CardFace({
           </span>
         </div>
         <div className="c-desc">
-          {isFait || isObjet ? (
+          {isFait || isObjet || isDark ? (
             card.facts && card.facts.length > 1 && !coll ? (
               <blockquote className="c-quote">
                 <ul className="c-facts">

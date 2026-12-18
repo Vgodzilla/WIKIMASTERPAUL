@@ -24,14 +24,35 @@ const OBJET_PIECES = [
   { x: 168, y: 296, rot: 14, sc: 1.3, fill: '#EED06B' },
 ];
 
+const DARK_PIECES = [
+  { x: 34, y: 44, rot: -24, sc: 1.55, fill: '#991b1b' },
+  { x: 168, y: 66, rot: 26, sc: 1.45, fill: '#7f1d1d' },
+  { x: 24, y: 138, rot: -40, sc: 1.35, fill: '#b91c1c' },
+  { x: 36, y: 262, rot: 16, sc: 1.5, fill: '#7f1d1d' },
+  { x: 172, y: 200, rot: -26, sc: 1.45, fill: '#dc2626' },
+  { x: 168, y: 296, rot: 14, sc: 1.3, fill: '#991b1b' },
+];
+
+const PACK_GHOSTS = [
+  { x: 34, y: 86, sc: 0.56, rot: -12, op: 0.24 },
+  { x: 162, y: 112, sc: 0.62, rot: 14, op: 0.22 },
+  { x: 38, y: 214, sc: 0.6, rot: -8, op: 0.22 },
+  { x: 158, y: 248, sc: 0.52, rot: 10, op: 0.2 },
+];
+
 interface PackSvgProps {
   variant?: PackKind;
 }
 
 export function PackSvg({ variant = 'classic' }: PackSvgProps) {
   const isObjets = variant === 'objets';
-  const uid = isObjets ? 'obj' : 'cls';
-  const pieces = isObjets ? OBJET_PIECES : CLASSIC_PIECES;
+  const isDark = variant === 'ulco_dark';
+  const uid = isObjets ? 'obj' : isDark ? 'drk' : 'cls';
+  const pieces = isObjets
+    ? OBJET_PIECES
+    : isDark
+      ? DARK_PIECES
+      : CLASSIC_PIECES;
 
   const { bodyPath, crimpLines } = useMemo(() => {
     let top = '';
@@ -58,7 +79,9 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
       aria-label={
         isObjets
           ? 'Paquet spécial Les objets de trois cartes'
-          : 'Paquet de cinq cartes Atlas Master Paul'
+          : isDark
+            ? 'Paquet spécial La face sombre de l’ULCO de trois cartes'
+            : 'Paquet de cinq cartes Atlas Master Paul'
       }
     >
       <defs>
@@ -75,6 +98,15 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
               <stop offset=".92" stopColor="#f9efb9" />
               <stop offset="1" stopColor="#dac983" />
             </>
+          ) : isDark ? (
+            <>
+              <stop offset="0" stopColor="#080607" />
+              <stop offset=".1" stopColor="#1b0d10" />
+              <stop offset=".25" stopColor="#120c0e" />
+              <stop offset=".75" stopColor="#120c0e" />
+              <stop offset=".9" stopColor="#200d11" />
+              <stop offset="1" stopColor="#070506" />
+            </>
           ) : (
             <>
               <stop offset="0" stopColor="#b9c7d4" />
@@ -89,47 +121,51 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
         <linearGradient id={`pkv-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop
             offset="0"
-            stopColor={isObjets ? '#cbb765' : '#a9bccc'}
-            stopOpacity=".7"
+            stopColor={isObjets ? '#cbb765' : isDark ? '#7f1d1d' : '#a9bccc'}
+            stopOpacity={isDark ? '.6' : '.7'}
           />
           <stop
             offset=".07"
-            stopColor={isObjets ? '#ecdea0' : '#d4e0ea'}
+            stopColor={isObjets ? '#ecdea0' : isDark ? '#450a0a' : '#d4e0ea'}
             stopOpacity=".25"
           />
           <stop offset=".16" stopColor="#fff" stopOpacity="0" />
           <stop offset=".84" stopColor="#fff" stopOpacity="0" />
           <stop
             offset=".93"
-            stopColor={isObjets ? '#ecdea0' : '#d4e0ea'}
+            stopColor={isObjets ? '#ecdea0' : isDark ? '#450a0a' : '#d4e0ea'}
             stopOpacity=".25"
           />
           <stop
             offset="1"
-            stopColor={isObjets ? '#cbb765' : '#a9bccc'}
-            stopOpacity=".7"
+            stopColor={isObjets ? '#cbb765' : isDark ? '#7f1d1d' : '#a9bccc'}
+            stopOpacity={isDark ? '.6' : '.7'}
           />
         </linearGradient>
         <radialGradient id={`pkr-${uid}`} cx=".5" cy=".5" r=".6">
           <stop
             offset="0"
-            stopColor={isObjets ? '#fffdf0' : '#fff'}
+            stopColor={isObjets ? '#fffdf0' : isDark ? '#2a0b10' : '#fff'}
             stopOpacity=".95"
           />
           <stop
             offset=".6"
-            stopColor={isObjets ? '#fcf3c6' : '#eaf6ff'}
-            stopOpacity=".4"
+            stopColor={isObjets ? '#fcf3c6' : isDark ? '#18090c' : '#eaf6ff'}
+            stopOpacity={isDark ? '.78' : '.4'}
           />
           <stop
             offset="1"
-            stopColor={isObjets ? '#f4e396' : '#cfe6f7'}
+            stopColor={isObjets ? '#f4e396' : isDark ? '#0a0708' : '#cfe6f7'}
             stopOpacity="0"
           />
         </radialGradient>
         <linearGradient id={`pks-${uid}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".5" stopColor="#fff" stopOpacity=".7" />
+          <stop
+            offset=".5"
+            stopColor={isDark ? '#ef4444' : '#fff'}
+            stopOpacity={isDark ? '.24' : '.7'}
+          />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
         <pattern
@@ -142,8 +178,8 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
           <path
             d="M0 7Q3.5 1 7 7T14 7"
             fill="none"
-            stroke="#fff"
-            strokeOpacity=".6"
+            stroke={isDark ? '#fca5a5' : '#fff'}
+            strokeOpacity={isDark ? '.24' : '.6'}
             strokeWidth="2.2"
           />
         </pattern>
@@ -158,15 +194,39 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
             key={idx}
             transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${p.sc}) translate(-20 -20)`}
           >
-            <path d={PZ} fill={p.fill} opacity=".92" />
+            <path d={PZ} fill={p.fill} opacity={isDark ? '.68' : '.92'} />
             <path d={PZ} fill={`url(#wv-${uid})`} />
-            <path d={PZ} fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1" />
+            <path
+              d={PZ}
+              fill="none"
+              stroke={isDark ? '#f87171' : '#fff'}
+              strokeOpacity={isDark ? '.35' : '.55'}
+              strokeWidth="1"
+            />
           </g>
         ))}
+
+        {isDark &&
+          PACK_GHOSTS.map((g, idx) => (
+            <g
+              key={idx}
+              transform={`translate(${g.x} ${g.y}) rotate(${g.rot}) scale(${g.sc}) translate(-20 -22)`}
+              opacity={g.op}
+            >
+              <path
+                d="M20 4C11 4 6 11 6 20v18l4.5-4 4.5 4 5-4 5 4 4.5-4 4.5 4V20C34 11 29 4 20 4z"
+                fill="#fecaca"
+              />
+              <circle cx="15" cy="18" r="2.3" fill="#450a0a" />
+              <circle cx="25" cy="18" r="2.3" fill="#450a0a" />
+              <ellipse cx="20" cy="24.5" rx="2.2" ry="3" fill="#450a0a" />
+            </g>
+          ))}
+
         <rect width={W} height={H} fill={`url(#pkv-${uid})`} />
         <g
-          stroke={isObjets ? '#9c8634' : '#7f95a8'}
-          strokeOpacity=".24"
+          stroke={isObjets ? '#9c8634' : isDark ? '#ef4444' : '#7f95a8'}
+          strokeOpacity={isDark ? '.32' : '.24'}
           strokeWidth="1"
         >
           {crimpLines.map((d, idx) => (
@@ -183,16 +243,16 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
           y="0"
           width="14"
           height={H}
-          fill={isObjets ? '#bfa952' : '#9fb2c3'}
-          opacity=".14"
+          fill={isObjets ? '#bfa952' : isDark ? '#dc2626' : '#9fb2c3'}
+          opacity={isDark ? '.16' : '.14'}
         />
         <rect
           x={W - 14}
           y="0"
           width="14"
           height={H}
-          fill={isObjets ? '#bfa952' : '#9fb2c3'}
-          opacity=".16"
+          fill={isObjets ? '#bfa952' : isDark ? '#dc2626' : '#9fb2c3'}
+          opacity={isDark ? '.18' : '.16'}
         />
       </g>
 
@@ -239,6 +299,58 @@ export function PackSvg({ variant = 'classic' }: PackSvgProps) {
               />
               <polyline points="4,15 25,26 46,15" />
               <line x1="25" y1="26" x2="25" y2="48" />
+            </g>
+          </>
+        ) : isDark ? (
+          <>
+            <text
+              x="100"
+              y="119"
+              fontSize="13.5"
+              fontWeight="700"
+              fill="#fef2f2"
+              letterSpacing="1.8"
+            >
+              LA FACE SOMBRE
+            </text>
+            <text
+              x="100"
+              y="137"
+              fontSize="11"
+              fontWeight="700"
+              fill="#f87171"
+              letterSpacing="2.4"
+            >
+              DE L’ULCO
+            </text>
+            <circle
+              cx="100"
+              cy="185"
+              r="29"
+              fill="#140709"
+              fillOpacity=".7"
+              stroke="#ef4444"
+              strokeWidth="1.7"
+              opacity=".85"
+            />
+            <circle
+              cx="100"
+              cy="185"
+              r="23"
+              fill="none"
+              stroke="#fca5a5"
+              strokeWidth=".9"
+              opacity=".35"
+            />
+            <g transform="translate(80 163)">
+              <path
+                d="M20 4C11 4 6 11 6 20v19l4.5-4 4.5 4 5-4 5 4 4.5-4 4.5 4V20C34 11 29 4 20 4z"
+                fill="#fef2f2"
+                fillOpacity=".92"
+              />
+              <circle cx="15" cy="18" r="2.5" fill="#dc2626" />
+              <circle cx="25" cy="18" r="2.5" fill="#dc2626" />
+              <ellipse cx="20" cy="25" rx="2.4" ry="3.2" fill="#1c0a0d" />
             </g>
           </>
         ) : (

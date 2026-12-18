@@ -1,8 +1,8 @@
-export type CategoryId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'O';
+export type CategoryId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'O' | 'S';
 
 export type RarityId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
-export type PackKind = 'classic' | 'objets';
+export type PackKind = 'classic' | 'objets' | 'ulco_dark';
 
 export type TabId = 'paquets' | 'collection' | 'profil';
 
@@ -39,7 +39,8 @@ export interface AtlasCard {
   long_description: string;
   key_points: string[];
   facts?: string[];
-  card_type?: 'fait' | 'objet';
+  card_type?: 'fait' | 'objet' | 'dark';
+  is_golden?: boolean;
   image_url?: string;
   svg_art?: ObjetSvgKind;
   score_override?: { prime: number; cool: number };

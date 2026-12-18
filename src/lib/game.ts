@@ -25,7 +25,11 @@ export function defaultProfile(): UserProfile {
 }
 
 export function rollNextPackKind(): PackKind {
-  return randInt(100) < CONFIG.OBJET_BOOSTER_PCT ? 'objets' : 'classic';
+  // 600 est divisible exactement par 100 (3 % = 18/600) et par 24 (1/24 = 25/600)
+  const roll = randInt(600);
+  if (roll < 18) return 'objets';
+  if (roll < 43) return 'ulco_dark';
+  return 'classic';
 }
 
 export function freshState(): AppState {
@@ -85,7 +89,9 @@ export function loadState(): AppState {
         ),
       ),
       nextPackKind:
-        parsed.nextPackKind === 'objets' || parsed.nextPackKind === 'classic'
+        parsed.nextPackKind === 'objets' ||
+        parsed.nextPackKind === 'ulco_dark' ||
+        parsed.nextPackKind === 'classic'
           ? parsed.nextPackKind
           : rollNextPackKind(),
       collection: normalizeCollection(parsed.collection),
@@ -219,7 +225,11 @@ export function drawBooster(
   const allPools = rarities.map((r) =>
     shufflePool(
       catalog.filter(
-        (c) => c.rarity_id === r && c.is_drawable && c.card_type !== 'objet',
+        (c) =>
+          c.rarity_id === r &&
+          c.is_drawable &&
+          c.card_type !== 'objet' &&
+          c.card_type !== 'dark',
       ),
     ),
   );
@@ -267,6 +277,26 @@ export function drawObjetBooster(
   return picked;
 }
 
+/**
+ * Tirage du paquet spécial « La face sombre de l’ULCO » (3 cartes distinctes).
+ */
+export function drawDarkBooster(
+  catalog: AtlasCard[] = CATALOG,
+): Array<{ id: string; rarity: RarityId }> {
+  const pool = shufflePool(
+    catalog.filter((c) => c.is_drawable && c.card_type === 'dark'),
+  );
+  if (pool.length === 0) {
+    throw new Error('Catalogue Face sombre insuffisant');
+  }
+  const picked: Array<{ id: string; rarity: RarityId }> = [];
+  const count = Math.min(CONFIG.DARK_CARDS_PER_BOOSTER, pool.length);
+  for (let i = 0; i < count; i++) {
+    picked.push({ id: pool[i].id, rarity: pool[i].rarity_id });
+  }
+  return picked;
+}
+
 function uid(): string {
   return 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
@@ -278,9 +308,15 @@ export function performOpenBooster(
   if (state.available < 1) return null;
 
   const packKind: PackKind =
-    state.nextPackKind === 'objets' ? 'objets' : 'classic';
+    state.nextPackKind === 'objets' || state.nextPackKind === 'ulco_dark'
+      ? state.nextPackKind
+      : 'classic';
   const drawn =
-    packKind === 'objets' ? drawObjetBooster(CATALOG) : drawBooster(CATALOG);
+    packKind === 'objets'
+      ? drawObjetBooster(CATALOG)
+      : packKind === 'ulco_dark'
+        ? drawDarkBooster(CATALOG)
+        : drawBooster(CATALOG);
   const at = nowVirtual(state);
   const nextCollection = { ...state.collection };
   const cards: DrawnCard[] = [];

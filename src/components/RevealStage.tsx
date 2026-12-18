@@ -148,16 +148,44 @@ export function RevealStage({
       ? 'Encore 1 carte'
       : `Encore ${remaining} cartes`;
 
+  const isDarkPack = opening.packKind === 'ulco_dark';
+
   return (
     <div
-      className={`stage on${fadingOut ? ' fadeout' : ''}`}
+      className={`stage on${fadingOut ? ' fadeout' : ''}${isDarkPack ? ' ulco-dark' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label="Révélation des cartes"
     >
+      {isDarkPack && (
+        <div className="ghost-layer" aria-hidden="true">
+          {[
+            { cls: 'g1' },
+            { cls: 'g2' },
+            { cls: 'g3' },
+            { cls: 'g4' },
+            { cls: 'g5' },
+          ].map((g) => (
+            <svg key={g.cls} className={`ghost ${g.cls}`} viewBox="0 0 40 44">
+              <path
+                d="M20 4C11 4 6 11 6 20v19l4.5-4 4.5 4 5-4 5 4 4.5-4 4.5 4V20C34 11 29 4 20 4z"
+                fill="currentColor"
+              />
+              <circle cx="15" cy="18" r="2.4" fill="#180609" />
+              <circle cx="25" cy="18" r="2.4" fill="#180609" />
+              <ellipse cx="20" cy="25" rx="2.2" ry="3.2" fill="#180609" />
+            </svg>
+          ))}
+        </div>
+      )}
+
       <div className="rv">
         <p className="rv-count">
-          {opening.packKind === 'objets' ? 'Les objets · ' : ''}
+          {opening.packKind === 'objets'
+            ? 'Les objets · '
+            : isDarkPack
+              ? 'La face sombre de l’ULCO · '
+              : ''}
           Carte <b>{idx + 1}</b> / {total}
         </p>
 

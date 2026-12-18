@@ -628,6 +628,7 @@ const FAIT_RAW: Array<{
   subject: string;
   quote: string;
   facts?: string[];
+  is_golden?: boolean;
   score_override?: { prime: number; cool: number };
 }> = [
   {
@@ -1449,6 +1450,80 @@ const FAIT_RAW: Array<{
     subject: 'Terence',
     quote: 'Les légendes racontent qu’il avait le béguin pour une certaine blonde.',
   },
+  {
+    id: 'F-102',
+    display_number: 149,
+    rarity_id: 1,
+    name: 'Fait sur Abir',
+    subject: 'Abir',
+    quote: 'Est née géomaticienne.',
+  },
+  {
+    id: 'F-103',
+    display_number: 150,
+    rarity_id: 3,
+    name: 'Fait sur Edern',
+    subject: 'Edern',
+    quote: 'A appris à quelqu’un comment déglacer.',
+  },
+  {
+    id: 'F-104',
+    display_number: 151,
+    rarity_id: 6,
+    name: 'Fait sur Mathéo et Marc',
+    subject: 'Mathéo & Marc',
+    quote: 'Ont tous les deux acheté quelque chose au Relais le même jour.',
+    is_golden: true,
+  },
+  {
+    id: 'F-105',
+    display_number: 152,
+    rarity_id: 6,
+    name: 'Fait sur MygaloblackHurricane et Marc',
+    subject: 'MygaloblackHurricane & Marc',
+    quote: 'Ont eu des verrues à Anvers, on ne sait pas de qui.',
+    is_golden: true,
+  },
+  {
+    id: 'F-106',
+    display_number: 153,
+    rarity_id: 1,
+    name: 'Fait sur Tidiane',
+    subject: 'Tidiane',
+    quote: 'Fait chauffer les serveurs de Tinder.',
+  },
+  {
+    id: 'F-107',
+    display_number: 154,
+    rarity_id: 3,
+    name: 'Fait sur Charles',
+    subject: 'Charles',
+    quote: 'Voulait un stage à la CUD.',
+  },
+  {
+    id: 'F-108',
+    display_number: 155,
+    rarity_id: 5,
+    name: 'Fait sur Élisa',
+    subject: 'Élisa',
+    quote: 'A des cheveux ondulés.',
+  },
+  {
+    id: 'F-109',
+    display_number: 156,
+    rarity_id: 7,
+    name: 'Fait sur Marion',
+    subject: 'Marion',
+    quote: 'A des DM du pote de Charles.',
+  },
+  {
+    id: 'F-110',
+    display_number: 157,
+    rarity_id: 5,
+    name: 'Fait sur Yoro',
+    subject: 'Yoro',
+    quote: 'A mangé une crêpe sauce samouraï.',
+  },
 ];
 
 const FAIT_CARDS: AtlasCard[] = FAIT_RAW.map((c) => ({
@@ -1463,6 +1538,7 @@ const FAIT_CARDS: AtlasCard[] = FAIT_RAW.map((c) => ({
   key_points: [],
   facts: c.facts,
   card_type: 'fait',
+  is_golden: c.is_golden,
   score_override: c.score_override,
   sources: [],
   provisional: false,
@@ -1653,11 +1729,65 @@ const OBJET_CARDS: AtlasCard[] = OBJET_RAW.map((c) => ({
   is_drawable: true,
 }));
 
+const DARK_RAW: Array<{
+  id: string;
+  display_number: number;
+  name: string;
+  subject: string;
+  quote: string;
+}> = [
+  {
+    id: 'DARK-001',
+    display_number: 158,
+    name: 'Face sombre : Marc',
+    subject: 'Marc',
+    quote: 'S’est curé le nez en cours.',
+  },
+  {
+    id: 'DARK-002',
+    display_number: 159,
+    name: 'Face sombre : Oumaima',
+    subject: 'Oumaima',
+    quote: 'A déjà mangé des fruits de mer à l’Européen.',
+  },
+  {
+    id: 'DARK-003',
+    display_number: 160,
+    name: 'Face sombre : Shirine',
+    subject: 'Shirine',
+    quote: 'Est une daronne.',
+  },
+  {
+    id: 'DARK-004',
+    display_number: 161,
+    name: 'Face sombre : Marc',
+    subject: 'Marc',
+    quote: 'A le plus gros bâton de la classe.',
+  },
+];
+
+const DARK_CARDS: AtlasCard[] = DARK_RAW.map((c) => ({
+  id: c.id,
+  display_number: c.display_number,
+  category_id: 'S',
+  subcategory: c.subject,
+  rarity_id: 5,
+  name: c.name,
+  short_description: c.quote,
+  long_description: '',
+  key_points: [],
+  card_type: 'dark',
+  sources: [],
+  provisional: false,
+  is_drawable: true,
+}));
+
 export const CATALOG: AtlasCard[] = [
   ...LOT1_RAW.map((c) => ({ ...c, provisional: true, is_drawable: true })),
   ...MASTER_PAUL_CARDS,
   ...FAIT_CARDS,
   ...OBJET_CARDS,
+  ...DARK_CARDS,
   ...DEMO_RAW.map((c) => ({ ...c, is_drawable: false })),
 ];
 
@@ -1669,6 +1799,8 @@ export const CONFIG = {
   CARDS_PER_BOOSTER: 5,
   OBJET_CARDS_PER_BOOSTER: 3,
   OBJET_BOOSTER_PCT: 3, // 3 % de chance de tirer le booster spécial « Les objets »
+  DARK_CARDS_PER_BOOSTER: 3,
+  DARK_BOOSTER_DENOM: 24, // 1/24 chance de tirer « La face sombre de l’ULCO »
   BOOSTERS_PER_SLOT: 1,
   INITIAL_BOOSTERS: 3,
   STOCK_CAP_BOOSTERS: 10,
@@ -1695,6 +1827,7 @@ export const CATS: Record<CategoryId, { label: string }> = {
   E: { label: 'Concept' },
   F: { label: 'Fait' },
   O: { label: 'Objet' },
+  S: { label: 'Face sombre' },
 };
 
 export const RAR: Record<RarityId, { label: string; ab: string }> = {

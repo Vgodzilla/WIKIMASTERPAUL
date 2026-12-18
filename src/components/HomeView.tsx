@@ -30,6 +30,12 @@ export function HomeView({
   const cap = CONFIG.STOCK_CAP_BOOSTERS;
   const isLoading = openingPhase !== 'idle';
   const isObjets = available > 0 && packKind === 'objets';
+  const isDark = available > 0 && packKind === 'ulco_dark';
+  const activeVariant: PackKind = isObjets
+    ? 'objets'
+    : isDark
+      ? 'ulco_dark'
+      : 'classic';
 
   const sectionClass = [
     'home',
@@ -43,28 +49,42 @@ export function HomeView({
   return (
     <div className="wrap">
       <section className={sectionClass}>
-        <h1>{isObjets ? 'Paquet Les objets' : 'Ouvrir un paquet'}</h1>
+        <h1>
+          {isObjets
+            ? 'Paquet Les objets'
+            : isDark
+              ? 'La face sombre de l’ULCO'
+              : 'Ouvrir un paquet'}
+        </h1>
         <p className="sub">
           {isObjets
             ? `Paquet spécial · Découvrez ${CONFIG.OBJET_CARDS_PER_BOOSTER} cartes Objets`
-            : `Découvrez ${CONFIG.CARDS_PER_BOOSTER} cartes Master Paul`}
+            : isDark
+              ? `Paquet spécial · Découvrez ${CONFIG.DARK_CARDS_PER_BOOSTER} cartes Face sombre`
+              : `Découvrez ${CONFIG.CARDS_PER_BOOSTER} cartes Master Paul`}
         </p>
         <button className="link" onClick={onHow}>
           Comment ça marche &amp; chances de tirage ?
         </button>
 
         <div
-          className={`pk${available < 1 ? ' empty' : ''}${isObjets ? ' objets' : ''}`}
+          className={`pk${available < 1 ? ' empty' : ''}${isObjets ? ' objets' : ''}${isDark ? ' ulco-dark' : ''}`}
         >
-          <PackSvg variant={isObjets ? 'objets' : 'classic'} />
+          <PackSvg variant={activeVariant} />
         </div>
 
         <button
-          className={`open${available < 1 ? ' off' : ''}${isLoading ? ' loading' : ''}${isObjets ? ' objets' : ''}`}
+          className={`open${available < 1 ? ' off' : ''}${isLoading ? ' loading' : ''}${isObjets ? ' objets' : ''}${isDark ? ' ulco-dark' : ''}`}
           disabled={available < 1 || isLoading}
           onClick={onOpen}
         >
-          {isLoading ? 'Ouverture…' : isObjets ? 'Ouvrir · Les objets' : 'Ouvrir'}
+          {isLoading
+            ? 'Ouverture…'
+            : isObjets
+              ? 'Ouvrir · Les objets'
+              : isDark
+                ? 'Ouvrir · Face sombre'
+                : 'Ouvrir'}
         </button>
 
         <div className="panel" role="status">
